@@ -56,6 +56,10 @@ a { color: inherit; text-decoration: none; }
 .feature-card { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--stroke); background: var(--panel); }
 
 .project-tilt-frame > a { position: relative; }
+.project-tilt-frame h3 {
+  color: color-mix(in srgb, var(--ink), var(--accent) calc(100% * var(--card-hover, 0)));
+  transition: color 180ms ease-out;
+}
 .project-tilt-frame > a::before {
   content: "";
   position: absolute;
@@ -111,7 +115,6 @@ a { color: inherit; text-decoration: none; }
 .project-list li { border-bottom: 1px solid var(--stroke); }
 .project-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(132px, 25%) auto; gap: 20px; padding: 18px 0; align-items: center; transition: background-color 160ms ease; }
 .project-tilt-frame:hover .project-row { background: var(--panel); }
-.project-tilt-frame:hover .project-row h3 { color: var(--accent); }
 .project-row h3 { font-size: clamp(1.05rem, 2vw, 1.45rem); font-weight: 800; letter-spacing: -0.04em; }
 .project-row p { margin-top: 3px; color: var(--dim); font-size: 0.88rem; line-height: 1.55; }
 .project-row .project-arrow { line-height: 1; }
