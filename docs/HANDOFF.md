@@ -16,6 +16,7 @@ The portfolio is a local draft built with the Next.js App Router, React, TypeScr
 | `lib/projects.ts` | Project data, category names, featured entries, and URL generation |
 | `public/art/` | Generated hero artwork and the featured-project image strip |
 | `next.config.ts` | Static export with trailing-slash routes |
+| `cloudflare.config.ts` | Production Worker name, public URL, and static routing behavior |
 
 ## Update projects
 
@@ -51,6 +52,18 @@ python -m http.server 8080 --bind 127.0.0.1 --directory out
 For deployment, publish the entire `out/` directory at the domain root. Serve each directory’s `index.html` at its trailing-slash route, keep `_next/` and `art/` intact, and configure the host to serve `404.html` with HTTP status 404 for a missing route. Project links disable prefetch to avoid missing segment requests on the tested static server. Test direct loads and link navigation on the chosen host.
 
 The draft sets `noindex` and `nofollow` in `app/layout.tsx`. Use host authentication for private review. Revisit indexing and check project names, copy, and collaborator credit before publishing.
+
+## Cloudflare Workers Builds
+
+Use the `erik-williams-portfolio` Worker and the production branch `main`. The build runs from the repository root. Builds installs dependencies from `package-lock.json` using the Node.js and npm versions specified in `.node-version` and `package.json`.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run lint && npm run build` |
+| Deploy command | `npx --yes cf@1.0.0-rc.7 deploy ./out` |
+| Preview builds | Disabled |
+
+Workers Builds uses its own build token for the deployment. The site has no build-time secrets. Check the Worker's build history for the pushed commit and confirm the deployment on the [live portfolio](https://erik-williams-portfolio.dev40.workers.dev/).
 
 ## Verification checklist
 
