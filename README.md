@@ -24,6 +24,8 @@ The build includes TypeScript checks and writes the static site to `out/`. No en
 
 ## Developer handoff
 
+Pushes to `main` trigger a production build for the [Cloudflare portfolio](https://erik-williams-portfolio.dev40.workers.dev/).
+
 - [Maintenance and deployment guide](docs/HANDOFF.md)
 - [Desktop homepage reference](docs/reference/home-desktop.jpg)
 - [Mobile homepage reference](docs/reference/home-mobile.jpg)
