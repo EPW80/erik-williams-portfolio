@@ -1,0 +1,55 @@
+import Image from "next/image";
+import Link from "next/link";
+import { featuredProjects, getProject, projectHref } from "../lib/projects";
+import { ProjectIndex } from "./project-index";
+
+export default function Home() {
+  return (
+    <main id="main-content" className="shell">
+      <section className="hero" aria-labelledby="home-title">
+        <div className="hero-copy">
+          <p className="eyebrow mono"><span className="accent-dot" aria-hidden="true" /> Project portfolio</p>
+          <h1 id="home-title">Erik<br />Williams<span>.</span></h1>
+          <p className="hero-description">Digital products, storefronts, and the systems behind them.</p>
+          <a className="button-primary" href="#selected">Explore the work <span aria-hidden="true">↓</span></a>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <Image src="/art/hero.webp" alt="" fill unoptimized preload sizes="(max-width: 720px) 100vw, 50vw" />
+        </div>
+      </section>
+
+      <section id="selected" className="section selected" aria-labelledby="selected-title">
+        <div className="section-heading">
+          <h2 id="selected-title">Selected work</h2>
+          <a className="text-link mono" href="#projects">View all projects <span aria-hidden="true">↘</span></a>
+        </div>
+        <div className="feature-grid">
+          {featuredProjects.map(({ slug, position }) => {
+            const project = getProject(slug)!;
+
+            return (
+              <Link className="feature-card" href={projectHref(slug)} prefetch={false} key={slug}>
+                <div className={`feature-art art-${position}`} aria-hidden="true" />
+                <div className="feature-copy">
+                  <p className="mono">{project.discipline}</p>
+                  <h3>{project.name}<span aria-hidden="true">↗</span></h3>
+                  <p>{project.summary}</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <ProjectIndex />
+
+      <section id="about" className="section about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div>
+          <p>I’m Erik Williams. My projects span product websites, commerce, and internal tools.</p>
+          <p>I’m drawn to the work that makes a product dependable, from connecting a storefront to an affiliate system to making sure a reference page points to the right source.</p>
+        </div>
+      </section>
+    </main>
+  );
+}

@@ -1,0 +1,125 @@
+export const disciplines = ["Web & editorial", "Commerce", "Tools & infrastructure"] as const;
+
+export type Discipline = (typeof disciplines)[number];
+type Phase = "Active development" | "Pre-release" | "Blocked";
+
+type Project = {
+  slug: string;
+  name: string;
+  discipline: Discipline;
+  phase: Phase;
+  paused?: boolean;
+  credit?: string;
+  summary: string;
+  story: string;
+  focus: string;
+  related?: readonly string[];
+};
+
+export const projects: readonly Project[] = [
+  {
+    slug: "advanced-sequence", name: "Advanced Sequence Website", discipline: "Commerce", phase: "Active development",
+    summary: "WordPress and WooCommerce storefront development with an emphasis on reliable releases.",
+    story: "Advanced Sequence pairs work on the storefront experience with a staging process for evaluating theme changes. Product pages, mobile navigation, and checkout are checked together against the same release candidate.",
+    focus: "Reconcile live theme changes with source control and verify the reviewed release on staging, including a rollback.",
+    related: ["affiliate-storefront-generator"],
+  },
+  {
+    slug: "affiliate-storefront-generator", name: "Affiliate Storefront Generator", discipline: "Commerce", phase: "Pre-release", paused: true,
+    summary: "A companion to Advanced Sequence for creating storefronts and carrying affiliate attribution into checkout.",
+    story: "A Go-based storefront renderer and signed sessions connect a visitor’s affiliate referral to the purchase journey. The tool is designed to work with Advanced Sequence.",
+    focus: "When work resumes, follow a synthetic customer from an affiliate link through the age gate and checkout, then verify the credit.",
+    related: ["advanced-sequence", "partner-peptide-network"],
+  },
+  {
+    slug: "all-things-terpenes", name: "All Things Terpenes", discipline: "Web & editorial", phase: "Active development",
+    summary: "A searchable terpene reference library with a source-checking workflow for editorial drafts.",
+    story: "The library pairs public-facing reference material with a research desk for reviewing draft claims. Editorial records connect claims to primary citations and preserve the date and outcome of each review.",
+    focus: "Review sourced drafts in batches and track source verification and editorial approval separately before publication.",
+  },
+  {
+    slug: "cogni-vault", name: "Cogni-Vault", discipline: "Tools & infrastructure", phase: "Pre-release",
+    summary: "A shared data and operations backend for House of Helix.",
+    story: "Also called Data Bank, Cogni-Vault gives authorized assistants a shared place to work with documents and operational records. Its approval flows keep sensitive actions under human control.",
+    focus: "Strengthen pull request checks and test data consistency when edits or related writes happen at the same time.",
+  },
+  {
+    slug: "compound-reference", name: "Compound Reference", discipline: "Tools & infrastructure", phase: "Pre-release",
+    summary: "A Go content service designed to supply structured, sourced reference data to Pep Intel.",
+    story: "The project defines a backend interface for compound records, synonyms, and citations. Pep Intel can use versioned data from the service when generating its editorial pages.",
+    focus: "Verify the planned integration with a versioned test dataset, including synonym resolution and correct citation assignment.",
+    related: ["pep-intel"],
+  },
+  {
+    slug: "dope-made", name: "Dope Made", discipline: "Web & editorial", phase: "Pre-release",
+    summary: "A web experience with newsletter signup, search, and a Cloudflare staging workflow.",
+    story: "Dope Made brings together the homepage, search, and a permission-based newsletter. The staging tests cover the reader journey from signup through confirmation and unsubscribe.",
+    focus: "Verify the signup lifecycle and confirm that readers can recover from an empty or failed search.",
+  },
+  {
+    slug: "helix-verify", name: "Helix Verify", discipline: "Tools & infrastructure", phase: "Pre-release", paused: true, credit: "Originally created by Erik Williams",
+    summary: "A WordPress plugin for looking up product batches and their certificates of analysis.",
+    story: "Helix Verify connects a public batch identifier to the corresponding verification record and certificate of analysis. The design includes a plan for retaining and expiring scan records.",
+    focus: "When work resumes, confirm the scan retention rules and verify the public lookup and expiry behavior with synthetic records.",
+  },
+  {
+    slug: "house-of-helix-minimalism", name: "House of Helix — Minimalism Website", discipline: "Web & editorial", phase: "Active development", credit: "Originally created by Erik Williams. Ongoing development by Carlos Ochoa Manibusan.",
+    summary: "The House of Helix product and editorial website, including the Journal and mailing-list signup.",
+    story: "A brand site that brings together product information and an editorial Journal. Its release checks cover article presentation, author attribution, publication dates, and the scheduled mailing-list sync.",
+    focus: "Check the released Journal with Carlos and verify that article metadata and signup synchronization work as intended.",
+  },
+  {
+    slug: "mobius-godmode", name: "Mobius Godmode", discipline: "Tools & infrastructure", phase: "Blocked",
+    summary: "A workspace for producing reviewable prototypes and handing them off to developers.",
+    story: "Mobius Godmode organizes prototype work around review and handoff. The application has a separate deployment workflow so prototype review and release approval happen as distinct steps.",
+    focus: "Stage the application behind access controls once provisioning is approved, then verify a deploy and rollback.",
+  },
+  {
+    slug: "partner-peptide-network", name: "Partner Peptide Network", discipline: "Commerce", phase: "Blocked", paused: true,
+    summary: "PartnerOS tooling for referral attribution, commission tracking, and partner tiers.",
+    story: "PartnerOS connects purchase events to a commission ledger. The staging proof follows first and repeat orders across the storefront, ledger, and referral provider to catch missing or duplicate credits.",
+    focus: "Reconcile synthetic orders and confirm account and staging readiness before moving on to payout verification.",
+    related: ["affiliate-storefront-generator"],
+  },
+  {
+    slug: "pep-intel", name: "Pep Intel", discipline: "Web & editorial", phase: "Pre-release",
+    summary: "An editorial reference site with search, news filters, and a dedicated calculator page.",
+    story: "Pep Intel provides the editorial interface and houses PepCalculator on a dedicated page. A planned publishing integration will bring structured source data into the site from Compound Reference.",
+    focus: "Measure mobile homepage performance and compare the first integrated publishing build against its source dataset.",
+    related: ["compound-reference", "pep-calculator"],
+  },
+  {
+    slug: "pep-calculator", name: "PepCalculator", discipline: "Tools & infrastructure", phase: "Pre-release",
+    summary: "A browser-based utility with its own dedicated page inside Pep Intel.",
+    story: "PepCalculator is maintained within the Pep Intel codebase. The calculator keeps inputs in the browser, and synthetic fixtures cover conversion, rounding, and invalid inputs.",
+    focus: "Include the dedicated page, shortcut, and calculator regression checks in the Pep Intel release checklist.",
+    related: ["pep-intel"],
+  },
+  {
+    slug: "smoke-show-labs", name: "Smoke Show Labs — Website Rework", discipline: "Web & editorial", phase: "Pre-release", paused: true,
+    summary: "A site rework that includes the Smoke Signals blog, wholesale inquiries, and VIP Text Club signup.",
+    story: "The rework brings published content and customer inquiries into a single website. Wholesale leads and text club signups have separate journeys with their own confirmation and delivery checks.",
+    focus: "When work resumes, test both signup journeys from submission through confirmation and look for dropped or duplicate records.",
+  },
+  {
+    slug: "sugar-menu", name: "Sugar Menu", discipline: "Web & editorial", phase: "Pre-release",
+    summary: "A Sanity-backed site with editorial previews and a confirmation-based newsletter.",
+    story: "Sugar Menu uses Sanity for published content and a Worker for the site preview. Recent work covers the homepage introduction, concurrent editor saves, and cache behavior.",
+    focus: "Check that previews stay fresh after concurrent edits and confirm newsletter eligibility before the first broadcast.",
+  },
+  {
+    slug: "terp-hero", name: "TERP HERO", discipline: "Commerce", phase: "Pre-release",
+    summary: "A terpene storefront with a Cloudflare preview and a planned WordPress commerce release.",
+    story: "The storefront preview supports design review while the WordPress release is being prepared. Launch work covers checkout flows and publishing the correct batch document with each product.",
+    focus: "Verify shipping, age verification, payments, taxes, and refunds on staging, then confirm product documents match the approved catalog.",
+  },
+];
+
+export const featuredProjects = [
+  { slug: "helix-verify", position: "left" },
+  { slug: "house-of-helix-minimalism", position: "center" },
+  { slug: "mobius-godmode", position: "right" },
+] as const;
+
+export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+export const projectHref = (slug: string) => `/projects/${slug}/`;
