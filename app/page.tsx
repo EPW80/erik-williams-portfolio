@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { featuredProjects, getProject, projectHref } from "../lib/projects";
+import { FeaturedProjectCard } from "./featured-project-card";
 import { ProjectIndex } from "./project-index";
 
 export default function Home() {
@@ -28,14 +28,14 @@ export default function Home() {
             const project = getProject(slug)!;
 
             return (
-              <Link className="feature-card" href={projectHref(slug)} prefetch={false} key={slug}>
+              <FeaturedProjectCard href={projectHref(slug)} key={slug}>
                 <div className={`feature-art art-${position}`} aria-hidden="true" />
                 <div className="feature-copy">
                   <p className="mono">{project.discipline}</p>
                   <h3>{project.name}<span aria-hidden="true">↗</span></h3>
                   <p>{project.summary}</p>
                 </div>
-              </Link>
+              </FeaturedProjectCard>
             );
           })}
         </div>
