@@ -27,10 +27,10 @@ function resetTilt({ currentTarget }: PointerEvent<HTMLDivElement>) {
   currentTarget.style.removeProperty("--tilt-y");
 }
 
-export function FeaturedProjectCard({ href, children }: { href: string; children: ReactNode }) {
+export function ProjectTiltLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
   return (
-    <div className="feature-card-frame" onPointerMove={trackPointer} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
-      <Link className="feature-card" href={href} prefetch={false}>{children}</Link>
+    <div className="project-tilt-frame" onPointerMove={trackPointer} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
+      <Link className={className} href={href} prefetch={false}>{children}</Link>
     </div>
   );
 }

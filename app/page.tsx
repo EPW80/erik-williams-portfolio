@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { featuredProjects, getProject, projectHref } from "../lib/projects";
-import { FeaturedProjectCard } from "./featured-project-card";
 import { ProjectIndex } from "./project-index";
+import { ProjectTiltLink } from "./project-tilt-link";
 
 export default function Home() {
   return (
@@ -28,14 +28,14 @@ export default function Home() {
             const project = getProject(slug)!;
 
             return (
-              <FeaturedProjectCard href={projectHref(slug)} key={slug}>
+              <ProjectTiltLink className="feature-card" href={projectHref(slug)} key={slug}>
                 <div className={`feature-art art-${position}`} aria-hidden="true" />
                 <div className="feature-copy">
                   <p className="mono">{project.discipline}</p>
                   <h3>{project.name}<span aria-hidden="true">↗</span></h3>
                   <p>{project.summary}</p>
                 </div>
-              </FeaturedProjectCard>
+              </ProjectTiltLink>
             );
           })}
         </div>

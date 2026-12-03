@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { disciplines, projectHref, projects } from "../lib/projects";
+import { ProjectTiltLink } from "./project-tilt-link";
 
 const filters = ["All", ...disciplines] as const;
 
@@ -26,14 +26,14 @@ export function ProjectIndex() {
       <ul className="project-list">
         {visibleProjects.map((project) => (
           <li key={project.slug}>
-            <Link className="project-row" href={projectHref(project.slug)} prefetch={false}>
+            <ProjectTiltLink className="project-row" href={projectHref(project.slug)}>
               <div className="project-row-title">
                 <h3>{project.name}</h3>
                 <p>{project.summary}</p>
               </div>
               <span className="row-category mono muted">{project.discipline}</span>
               <span className="row-arrow" aria-hidden="true">↗</span>
-            </Link>
+            </ProjectTiltLink>
           </li>
         ))}
       </ul>
