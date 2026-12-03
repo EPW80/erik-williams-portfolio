@@ -5,9 +5,8 @@ import type { PointerEvent, ReactNode } from "react";
 
 const maxTilt = 6;
 
-function tiltAngle(offset: number, size: number) {
-  const position = Math.max(0, Math.min(1, offset / size));
-  return (position * 2 - 1) * maxTilt;
+function pointerPosition(offset: number, size: number) {
+  return Math.max(0, Math.min(1, offset / size));
 }
 
 function trackPointer(event: PointerEvent<HTMLDivElement>) {
@@ -15,21 +14,25 @@ function trackPointer(event: PointerEvent<HTMLDivElement>) {
 
   const frame = event.currentTarget;
   const bounds = frame.getBoundingClientRect();
-  const pitch = -tiltAngle(event.clientY - bounds.top, bounds.height);
-  const yaw = tiltAngle(event.clientX - bounds.left, bounds.width);
+  const x = pointerPosition(event.clientX - bounds.left, bounds.width);
+  const y = pointerPosition(event.clientY - bounds.top, bounds.height);
 
-  frame.style.setProperty("--tilt-x", `${pitch}deg`);
-  frame.style.setProperty("--tilt-y", `${yaw}deg`);
+  frame.style.setProperty("--tilt-x", `${(1 - y * 2) * maxTilt}deg`);
+  frame.style.setProperty("--tilt-y", `${(x * 2 - 1) * maxTilt}deg`);
+  frame.style.setProperty("--glow-x", `${x * 100}%`);
+  frame.style.setProperty("--glow-y", `${y * 100}%`);
+  frame.style.setProperty("--glow-opacity", "1");
 }
 
-function resetTilt({ currentTarget }: PointerEvent<HTMLDivElement>) {
+function resetPointer({ currentTarget }: PointerEvent<HTMLDivElement>) {
   currentTarget.style.removeProperty("--tilt-x");
   currentTarget.style.removeProperty("--tilt-y");
+  currentTarget.style.removeProperty("--glow-opacity");
 }
 
 export function ProjectTiltLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
   return (
-    <div className="project-tilt-frame" onPointerMove={trackPointer} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
+    <div className="project-tilt-frame" onPointerMove={trackPointer} onPointerLeave={resetPointer} onPointerCancel={resetPointer}>
       <Link className={className} href={href} prefetch={false}>{children}</Link>
     </div>
   );
