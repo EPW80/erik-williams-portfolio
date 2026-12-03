@@ -32,7 +32,7 @@ export default function Home() {
                 <div className={`feature-art art-${position}`} aria-hidden="true" />
                 <div className="feature-copy">
                   <p className="mono">{project.discipline}</p>
-                  <h3>{project.name}<span aria-hidden="true">↗</span></h3>
+                  <h3>{project.name}<span className="project-arrow" aria-hidden="true">↗</span></h3>
                   <p>{project.summary}</p>
                 </div>
               </ProjectTiltLink>
