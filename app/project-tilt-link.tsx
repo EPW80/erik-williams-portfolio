@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { PointerEvent, ReactNode } from "react";
 
-const maxTilt = 6;
+const maxTilt = 4;
 
 function pointerPosition(offset: number, size: number) {
   return Math.max(0, Math.min(1, offset / size));
@@ -21,18 +21,18 @@ function trackPointer(event: PointerEvent<HTMLDivElement>) {
   frame.style.setProperty("--tilt-y", `${(x * 2 - 1) * maxTilt}deg`);
   frame.style.setProperty("--glow-x", `${x * 100}%`);
   frame.style.setProperty("--glow-y", `${y * 100}%`);
-  frame.style.setProperty("--glow-opacity", "1");
+  frame.style.setProperty("--card-hover", "1");
 }
 
 function resetPointer({ currentTarget }: PointerEvent<HTMLDivElement>) {
   currentTarget.style.removeProperty("--tilt-x");
   currentTarget.style.removeProperty("--tilt-y");
-  currentTarget.style.removeProperty("--glow-opacity");
+  currentTarget.style.removeProperty("--card-hover");
 }
 
 export function ProjectTiltLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
   return (
-    <div className="project-tilt-frame" onPointerMove={trackPointer} onPointerLeave={resetPointer} onPointerCancel={resetPointer}>
+    <div className="project-tilt-frame" onPointerEnter={trackPointer} onPointerMove={trackPointer} onPointerLeave={resetPointer} onPointerCancel={resetPointer}>
       <Link className={className} href={href} prefetch={false}>{children}</Link>
     </div>
   );
