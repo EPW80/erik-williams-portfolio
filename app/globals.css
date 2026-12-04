@@ -47,6 +47,12 @@ a { color: inherit; text-decoration: none; }
 .button-secondary svg { flex: none; }
 .button-secondary:hover { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .header-resume { justify-content: center; min-height: 44px; white-space: nowrap; }
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button-secondary svg { transition: transform 180ms ease-out; }
+  .button-secondary:hover svg { transform: translateY(2px); }
+}
+
 .hero-art { position: relative; align-self: stretch; width: 100%; min-height: 390px; aspect-ratio: 1.28; background: #1d221b; border: 1px solid var(--stroke); overflow: hidden; }
 .hero-art img { object-fit: cover; object-position: 50% 51%; }
 
