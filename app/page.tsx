@@ -2,6 +2,7 @@ import Image from "next/image";
 import { featuredProjects, getProject, projectHref } from "../lib/projects";
 import { ProjectIndex } from "./project-index";
 import { ProjectTiltLink } from "./project-tilt-link";
+import { ResumeLink } from "./resume-link";
 
 export default function Home() {
   return (
@@ -13,7 +14,7 @@ export default function Home() {
           <p className="hero-description">Digital products, storefronts, and the systems behind them.</p>
           <div className="hero-actions">
             <a className="button-primary" href="#selected">Explore the work <span aria-hidden="true">↓</span></a>
-            <a className="button-secondary" href="/Erik_Williams_Resume.pdf" download>Download Resume</a>
+            <ResumeLink />
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">

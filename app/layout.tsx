@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ResumeLink } from "./resume-link";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link href="/#projects">Project index</Link>
             <Link href="/#about">About</Link>
           </nav>
+          <ResumeLink className="button-secondary header-resume" />
         </header>
         {children}
         <footer className="site-footer shell">
