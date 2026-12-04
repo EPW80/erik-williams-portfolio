@@ -11,7 +11,10 @@ export default function Home() {
           <p className="eyebrow mono"><span className="accent-dot" aria-hidden="true" /> Project portfolio</p>
           <h1 id="home-title">Erik<br />Williams<span>.</span></h1>
           <p className="hero-description">Digital products, storefronts, and the systems behind them.</p>
-          <a className="button-primary" href="#selected">Explore the work <span aria-hidden="true">↓</span></a>
+          <div className="hero-actions">
+            <a className="button-primary" href="#selected">Explore the work <span aria-hidden="true">↓</span></a>
+            <a className="button-secondary" href="/Erik_Williams_Resume.pdf" download>Download Resume</a>
+          </div>
         </div>
         <div className="hero-art" aria-hidden="true">
           <Image src="/art/hero.webp" alt="" fill unoptimized preload sizes="(max-width: 720px) 100vw, 50vw" />
