@@ -190,7 +190,15 @@ html:has(.snapshot-lightbox[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .snapshot-lightbox-close:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); }
-.snapshot-lightbox-image { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 108px); margin-inline: auto; }
+.snapshot-lightbox-viewport {
+  width: min(1280px, calc(100vw - 50px), calc((100dvh - 108px) * 1280 / 853));
+  max-width: 100%;
+  aspect-ratio: 1280 / 853;
+  margin-inline: auto;
+  overflow: hidden;
+  touch-action: none;
+}
+.snapshot-lightbox-image { display: block; width: 100%; height: 100%; user-select: none; }
 .detail-content { border-top: 1px solid var(--stroke); padding-top: 30px; display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.2fr); gap: clamp(24px, 5vw, 80px); }
 .detail-meta dl { display: grid; gap: 20px; }
 .detail-meta dt { color: var(--dim); }

@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent } from "react";
+import { ZoomableIllustration } from "./zoomable-illustration";
 
 export function ProjectIllustration({ src, alt }: { src: string; alt: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLAnchorElement>(null);
+  const [lightboxSession, setLightboxSession] = useState(0);
 
   function openLightbox(event: MouseEvent<HTMLAnchorElement>) {
     const dialog = dialogRef.current;
@@ -16,9 +18,14 @@ export function ProjectIllustration({ src, alt }: { src: string; alt: string }) 
   }
 
   function closeOutsideImage(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target instanceof Element && !event.target.closest(".snapshot-lightbox-image, .snapshot-lightbox-close")) {
+    if (event.target instanceof Element && !event.target.closest(".snapshot-lightbox-viewport, .snapshot-lightbox-close")) {
       event.currentTarget.close();
     }
+  }
+
+  function resetLightbox() {
+    setLightboxSession((session) => session + 1);
+    triggerRef.current?.focus({ preventScroll: true });
   }
 
   return (
@@ -33,12 +40,12 @@ export function ProjectIllustration({ src, alt }: { src: string; alt: string }) 
         aria-label="Full-size concept illustration"
         ref={dialogRef}
         onClick={closeOutsideImage}
-        onClose={() => triggerRef.current?.focus({ preventScroll: true })}
+        onClose={resetLightbox}
       >
         <form className="snapshot-lightbox-controls" method="dialog">
           <button className="snapshot-lightbox-close" type="submit">Close</button>
         </form>
-        <Image className="snapshot-lightbox-image" src={src} alt={alt} width={1280} height={853} unoptimized />
+        <ZoomableIllustration key={lightboxSession} src={src} alt={alt} />
       </dialog>
     </figure>
   );
