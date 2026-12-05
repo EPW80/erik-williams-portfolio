@@ -12,6 +12,10 @@ const tapMovement = 10;
 const doubleTapDelay = 320;
 const doubleTapDistance = 32;
 
+function imageTransform({ x, y, scale }: typeof initialView) {
+  return `translate(${x}px, ${y}px) scale(${scale})`;
+}
+
 function pointDistance(first: Point, second: Point) {
   return Math.hypot(first.x - second.x, first.y - second.y);
 }
@@ -49,6 +53,8 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
   const tapStart = useRef<TimedPoint | null>(null);
   const lastTap = useRef<TimedPoint | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const resetAnimation = useRef<Animation | null>(null);
   const [view, setView] = useState(initialView);
   const isZoomed = view.scale > 1;
 
@@ -56,12 +62,30 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
     pointers.current.clear();
     tapStart.current = null;
     lastTap.current = null;
+
+    const image = imageRef.current;
+    if (image && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      resetAnimation.current = image.animate(
+        [{ transform: imageTransform(view) }, { transform: imageTransform(initialView) }],
+        { duration: 280, easing: "ease-out" },
+      );
+    }
+
     setView(initialView);
     closeRef.current?.focus({ preventScroll: true });
   }
 
   function startPointer(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "touch") return;
+
+    const animation = resetAnimation.current;
+    const image = imageRef.current;
+    if (animation?.playState === "running" && image) {
+      // A new gesture takes over from the image's current animated position.
+      const transform = new DOMMatrixReadOnly(getComputedStyle(image).transform);
+      setView({ scale: transform.a, x: transform.e, y: transform.f });
+      animation.cancel();
+    }
 
     const point = { x: event.clientX, y: event.clientY };
     if (pointers.current.size === 0) {
@@ -139,13 +163,14 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
       >
         <Image
           className="snapshot-lightbox-image"
+          ref={imageRef}
           src={src}
           alt={alt}
           width={1280}
           height={853}
           unoptimized
           draggable={false}
-          style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
+          style={{ transform: imageTransform(view) }}
         />
       </div>
     </>
