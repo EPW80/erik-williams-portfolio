@@ -115,6 +115,7 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
   return (
     <div
       className="snapshot-lightbox-viewport"
+      data-zoomed={view.scale > 1}
       onPointerDown={startPointer}
       onPointerMove={movePointer}
       onPointerUp={endPointer}

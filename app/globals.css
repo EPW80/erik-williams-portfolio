@@ -182,7 +182,14 @@ html:has(.snapshot-lightbox[open]) { overflow: hidden; }
 .snapshot-lightbox-controls { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 8px; }
 .snapshot-lightbox-hint { display: none; margin-inline-end: auto; color: var(--dim); font-size: 0.75rem; line-height: 1.35; }
 @media (any-pointer: coarse) {
-  .snapshot-lightbox-hint { display: block; }
+  .snapshot-lightbox-hint {
+    display: block;
+    transition: opacity 180ms ease-out, visibility 180ms linear;
+  }
+  .snapshot-lightbox:has(.snapshot-lightbox-viewport[data-zoomed="true"]) .snapshot-lightbox-hint {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 .snapshot-lightbox-close {
   min-width: 66px;
