@@ -179,7 +179,11 @@ html:has(.snapshot-lightbox[open]) { overflow: hidden; }
   overscroll-behavior: contain;
 }
 .snapshot-lightbox::backdrop { background: rgb(0 0 0 / 82%); }
-.snapshot-lightbox-controls { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.snapshot-lightbox-controls { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 8px; }
+.snapshot-lightbox-hint { display: none; margin-inline-end: auto; color: var(--dim); font-size: 0.75rem; line-height: 1.35; }
+@media (any-pointer: coarse) {
+  .snapshot-lightbox-hint { display: block; }
+}
 .snapshot-lightbox-close {
   min-width: 66px;
   min-height: 44px;

@@ -43,6 +43,7 @@ export function ProjectIllustration({ src, alt }: { src: string; alt: string }) 
         onClose={resetLightbox}
       >
         <form className="snapshot-lightbox-controls" method="dialog">
+          <p className="snapshot-lightbox-hint">Pinch or double-tap to zoom</p>
           <button className="snapshot-lightbox-close" type="submit">Close</button>
         </form>
         <ZoomableIllustration key={lightboxSession} src={src} alt={alt} />
