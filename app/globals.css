@@ -155,6 +155,18 @@ a { color: inherit; text-decoration: none; }
 .detail-summary { max-width: 54ch; color: var(--dim); font-size: clamp(1rem, 2.1vw, 1.45rem); line-height: 1.5; }
 .detail-snapshot { margin: 0 0 24px; }
 .detail-snapshot figcaption { margin-top: 8px; font-size: 0.65rem; }
+.detail-snapshot-link { display: block; position: relative; cursor: zoom-in; }
+.detail-snapshot-action {
+  position: absolute;
+  inset-inline-end: 10px;
+  inset-block-end: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--stroke);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 0.65rem;
+}
+.detail-snapshot-link:is(:hover, :focus-visible) .detail-snapshot-action { border-color: var(--accent); color: var(--accent); }
 .detail-art { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 1.75; max-height: 640px; border: 1px solid var(--stroke); background: var(--panel); }
 .detail-content { border-top: 1px solid var(--stroke); padding-top: 30px; display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.2fr); gap: clamp(24px, 5vw, 80px); }
 .detail-meta dl { display: grid; gap: 20px; }
