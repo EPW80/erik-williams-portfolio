@@ -47,7 +47,6 @@ export default async function ProjectPage({ params }: PageProps) {
             {project.paused && <div><dt className="mono">Reporting</dt><dd>Paused</dd></div>}
             {project.credit && <div><dt className="mono">Project credit</dt><dd>{project.credit}</dd></div>}
           </dl>
-          <p className="snapshot mono">Notion snapshot · Dec 2, 2026</p>
         </aside>
         <div className="detail-body">
           <section>
