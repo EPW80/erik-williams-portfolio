@@ -126,7 +126,7 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
     <>
       <form className="snapshot-lightbox-controls" data-zoomed={isZoomed} method="dialog">
         <p className="snapshot-lightbox-hint">Pinch or double-tap to zoom</p>
-        <button className="snapshot-lightbox-reset" type="button" onClick={resetZoom}>Reset Zoom</button>
+        <button className="snapshot-lightbox-reset" type="button" disabled={!isZoomed} onClick={resetZoom}>Reset Zoom</button>
         <button className="snapshot-lightbox-close" type="submit" ref={closeRef}>Close</button>
       </form>
       <div

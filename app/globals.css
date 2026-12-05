@@ -180,6 +180,7 @@ html:has(.snapshot-lightbox[open]) { overflow: hidden; }
 }
 .snapshot-lightbox::backdrop { background: rgb(0 0 0 / 82%); }
 .snapshot-lightbox-controls {
+  --lightbox-control-fade: 180ms;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -197,11 +198,13 @@ html:has(.snapshot-lightbox[open]) { overflow: hidden; }
 @media (any-pointer: coarse) {
   .snapshot-lightbox-hint {
     display: block;
-    transition: opacity 180ms ease-out, visibility 180ms linear;
+    transition: opacity var(--lightbox-control-fade) ease-out, visibility var(--lightbox-control-fade) linear;
+    transition-delay: var(--lightbox-control-fade);
   }
   .snapshot-lightbox-controls[data-zoomed="true"] .snapshot-lightbox-hint {
     opacity: 0;
     visibility: hidden;
+    transition-delay: 0s;
   }
 }
 .snapshot-lightbox-controls button {
@@ -216,12 +219,15 @@ html:has(.snapshot-lightbox[open]) { overflow: hidden; }
 .snapshot-lightbox-reset {
   grid-area: 1 / 1;
   justify-self: end;
+  opacity: 0;
   visibility: hidden;
   font-size: 0.8125rem;
+  transition: opacity var(--lightbox-control-fade) ease-out, visibility var(--lightbox-control-fade) linear;
 }
 .snapshot-lightbox-controls[data-zoomed="true"] .snapshot-lightbox-reset {
+  opacity: 1;
   visibility: visible;
-  transition: visibility 0s 180ms;
+  transition-delay: var(--lightbox-control-fade);
 }
 .snapshot-lightbox-close { grid-area: 1 / 2; min-width: 66px; }
 .snapshot-lightbox-viewport {
