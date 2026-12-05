@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projectHref, projects, projectSnapshotSrc } from "../../../lib/projects";
+import { ProjectIllustration } from "../../project-illustration";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -23,7 +23,6 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  const snapshotSrc = projectSnapshotSrc(project.slug);
   const relatedProjects = projects.filter(({ slug: relatedSlug }) => project.related?.includes(relatedSlug));
 
   return (
@@ -36,13 +35,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <p className="detail-summary">{project.summary}</p>
       </div>
 
-      <figure className="detail-snapshot">
-        <a className="detail-snapshot-link" href={snapshotSrc}>
-          <Image className="detail-art" src={snapshotSrc} alt={project.snapshotAlt} width={1280} height={853} unoptimized />
-          <span className="detail-snapshot-action mono">View full size <span aria-hidden="true">↗</span></span>
-        </a>
-        <figcaption className="mono muted">Concept illustration</figcaption>
-      </figure>
+      <ProjectIllustration src={projectSnapshotSrc(project.slug)} alt={project.snapshotAlt} />
 
       <div className="detail-content">
         <aside className="detail-meta" aria-label="Project information">

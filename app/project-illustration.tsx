@@ -1,0 +1,38 @@
+"use client";
+
+import Image from "next/image";
+import { useRef, type MouseEvent } from "react";
+
+export function ProjectIllustration({ src, alt }: { src: string; alt: string }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLAnchorElement>(null);
+
+  function openLightbox(event: MouseEvent<HTMLAnchorElement>) {
+    const dialog = dialogRef.current;
+    if (!dialog || typeof dialog.showModal !== "function" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    dialog.showModal();
+  }
+
+  return (
+    <figure className="detail-snapshot">
+      <a className="detail-snapshot-link" href={src} ref={triggerRef} onClick={openLightbox}>
+        <Image className="detail-art" src={src} alt={alt} width={1280} height={853} unoptimized />
+        <span className="detail-snapshot-action mono">View full size <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption className="mono muted">Concept illustration</figcaption>
+      <dialog
+        className="snapshot-lightbox"
+        aria-label="Full-size concept illustration"
+        ref={dialogRef}
+        onClose={() => triggerRef.current?.focus({ preventScroll: true })}
+      >
+        <form className="snapshot-lightbox-controls" method="dialog">
+          <button className="snapshot-lightbox-close" type="submit">Close</button>
+        </form>
+        <Image className="snapshot-lightbox-image" src={src} alt={alt} width={1280} height={853} unoptimized />
+      </dialog>
+    </figure>
+  );
+}
