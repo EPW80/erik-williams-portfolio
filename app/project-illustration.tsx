@@ -15,6 +15,12 @@ export function ProjectIllustration({ src, alt }: { src: string; alt: string }) 
     dialog.showModal();
   }
 
+  function closeOutsideImage(event: MouseEvent<HTMLDialogElement>) {
+    if (event.target instanceof Element && !event.target.closest(".snapshot-lightbox-image, .snapshot-lightbox-close")) {
+      event.currentTarget.close();
+    }
+  }
+
   return (
     <figure className="detail-snapshot">
       <a className="detail-snapshot-link" href={src} ref={triggerRef} onClick={openLightbox}>
@@ -26,6 +32,7 @@ export function ProjectIllustration({ src, alt }: { src: string; alt: string }) 
         className="snapshot-lightbox"
         aria-label="Full-size concept illustration"
         ref={dialogRef}
+        onClick={closeOutsideImage}
         onClose={() => triggerRef.current?.focus({ preventScroll: true })}
       >
         <form className="snapshot-lightbox-controls" method="dialog">
