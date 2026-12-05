@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { disciplines, projectHref, projects } from "../lib/projects";
+import Image from "next/image";
+import { disciplines, projectHref, projects, projectSnapshotSrc } from "../lib/projects";
 import { ProjectTiltLink } from "./project-tilt-link";
 
 const filters = ["All", ...disciplines] as const;
@@ -27,6 +28,7 @@ export function ProjectIndex() {
         {visibleProjects.map((project) => (
           <li key={project.slug}>
             <ProjectTiltLink className="project-row" href={projectHref(project.slug)}>
+              <Image className="project-thumbnail" src={projectSnapshotSrc(project.slug, "thumb")} alt="" width={240} height={160} unoptimized />
               <div className="project-row-title">
                 <h3>{project.name}</h3>
                 <p>{project.summary}</p>
