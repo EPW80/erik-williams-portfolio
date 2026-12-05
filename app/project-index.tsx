@@ -28,7 +28,9 @@ export function ProjectIndex() {
         {visibleProjects.map((project) => (
           <li key={project.slug}>
             <ProjectTiltLink className="project-row" href={projectHref(project.slug)}>
-              <Image className="project-thumbnail" src={projectSnapshotSrc(project.slug, "thumb")} alt="" width={240} height={160} unoptimized />
+              <div className="project-thumbnail">
+                <Image src={projectSnapshotSrc(project.slug, "thumb")} alt="" width={240} height={160} unoptimized />
+              </div>
               <div className="project-row-title">
                 <h3>{project.name}</h3>
                 <p>{project.summary}</p>

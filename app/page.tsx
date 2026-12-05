@@ -33,7 +33,9 @@ export default function Home() {
 
             return (
               <ProjectTiltLink className="feature-card" href={projectHref(slug)} key={slug}>
-                <Image className="feature-art" src={projectSnapshotSrc(slug)} alt="" width={1280} height={853} unoptimized />
+                <div className="feature-art">
+                  <Image src={projectSnapshotSrc(slug)} alt="" width={1280} height={853} unoptimized />
+                </div>
                 <div className="feature-copy">
                   <p className="mono">{project.discipline}</p>
                   <h3>{project.name}<span className="project-arrow" aria-hidden="true">↗</span></h3>
