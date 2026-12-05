@@ -18,7 +18,7 @@ export function ProjectIllustration({ src, alt }: { src: string; alt: string }) 
   }
 
   function closeOutsideImage(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target instanceof Element && !event.target.closest(".snapshot-lightbox-viewport, .snapshot-lightbox-close")) {
+    if (event.target instanceof Element && !event.target.closest(".snapshot-lightbox-viewport, .snapshot-lightbox-controls button")) {
       event.currentTarget.close();
     }
   }
@@ -42,10 +42,6 @@ export function ProjectIllustration({ src, alt }: { src: string; alt: string }) 
         onClick={closeOutsideImage}
         onClose={resetLightbox}
       >
-        <form className="snapshot-lightbox-controls" method="dialog">
-          <p className="snapshot-lightbox-hint">Pinch or double-tap to zoom</p>
-          <button className="snapshot-lightbox-close" type="submit">Close</button>
-        </form>
         <ZoomableIllustration key={lightboxSession} src={src} alt={alt} />
       </dialog>
     </figure>

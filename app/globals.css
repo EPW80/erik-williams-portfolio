@@ -179,20 +179,32 @@ html:has(.snapshot-lightbox[open]) { overflow: hidden; }
   overscroll-behavior: contain;
 }
 .snapshot-lightbox::backdrop { background: rgb(0 0 0 / 82%); }
-.snapshot-lightbox-controls { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 8px; }
-.snapshot-lightbox-hint { display: none; margin-inline-end: auto; color: var(--dim); font-size: 0.75rem; line-height: 1.35; }
+.snapshot-lightbox-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.snapshot-lightbox-hint {
+  display: none;
+  grid-area: 1 / 1;
+  justify-self: start;
+  color: var(--dim);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
 @media (any-pointer: coarse) {
   .snapshot-lightbox-hint {
     display: block;
     transition: opacity 180ms ease-out, visibility 180ms linear;
   }
-  .snapshot-lightbox:has(.snapshot-lightbox-viewport[data-zoomed="true"]) .snapshot-lightbox-hint {
+  .snapshot-lightbox-controls[data-zoomed="true"] .snapshot-lightbox-hint {
     opacity: 0;
     visibility: hidden;
   }
 }
-.snapshot-lightbox-close {
-  min-width: 66px;
+.snapshot-lightbox-controls button {
   min-height: 44px;
   padding-inline: 12px;
   border: 1px solid var(--stroke);
@@ -200,7 +212,18 @@ html:has(.snapshot-lightbox[open]) { overflow: hidden; }
   color: var(--ink);
   cursor: pointer;
 }
-.snapshot-lightbox-close:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); }
+.snapshot-lightbox-controls button:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); }
+.snapshot-lightbox-reset {
+  grid-area: 1 / 1;
+  justify-self: end;
+  visibility: hidden;
+  font-size: 0.8125rem;
+}
+.snapshot-lightbox-controls[data-zoomed="true"] .snapshot-lightbox-reset {
+  visibility: visible;
+  transition: visibility 0s 180ms;
+}
+.snapshot-lightbox-close { grid-area: 1 / 2; min-width: 66px; }
 .snapshot-lightbox-viewport {
   width: min(1280px, calc(100vw - 50px), calc((100dvh - 108px) * 1280 / 853));
   max-width: 100%;

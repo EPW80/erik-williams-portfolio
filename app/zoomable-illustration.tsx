@@ -48,7 +48,17 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
   const pointers = useRef(new Map<number, Point>());
   const tapStart = useRef<TimedPoint | null>(null);
   const lastTap = useRef<TimedPoint | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const [view, setView] = useState(initialView);
+  const isZoomed = view.scale > 1;
+
+  function resetZoom() {
+    pointers.current.clear();
+    tapStart.current = null;
+    lastTap.current = null;
+    setView(initialView);
+    closeRef.current?.focus({ preventScroll: true });
+  }
 
   function startPointer(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "touch") return;
@@ -113,25 +123,31 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
   }
 
   return (
-    <div
-      className="snapshot-lightbox-viewport"
-      data-zoomed={view.scale > 1}
-      onPointerDown={startPointer}
-      onPointerMove={movePointer}
-      onPointerUp={endPointer}
-      onPointerCancel={cancelPointer}
-      onLostPointerCapture={cancelPointer}
-    >
-      <Image
-        className="snapshot-lightbox-image"
-        src={src}
-        alt={alt}
-        width={1280}
-        height={853}
-        unoptimized
-        draggable={false}
-        style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
-      />
-    </div>
+    <>
+      <form className="snapshot-lightbox-controls" data-zoomed={isZoomed} method="dialog">
+        <p className="snapshot-lightbox-hint">Pinch or double-tap to zoom</p>
+        <button className="snapshot-lightbox-reset" type="button" onClick={resetZoom}>Reset Zoom</button>
+        <button className="snapshot-lightbox-close" type="submit" ref={closeRef}>Close</button>
+      </form>
+      <div
+        className="snapshot-lightbox-viewport"
+        onPointerDown={startPointer}
+        onPointerMove={movePointer}
+        onPointerUp={endPointer}
+        onPointerCancel={cancelPointer}
+        onLostPointerCapture={cancelPointer}
+      >
+        <Image
+          className="snapshot-lightbox-image"
+          src={src}
+          alt={alt}
+          width={1280}
+          height={853}
+          unoptimized
+          draggable={false}
+          style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
+        />
+      </div>
+    </>
   );
 }
