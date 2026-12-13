@@ -72,11 +72,11 @@ export const projects: readonly Project[] = [
     focus: "When work resumes, confirm the scan retention rules and verify the public lookup and expiry behavior with synthetic records.",
   },
   {
-    slug: "house-of-helix-minimalism", name: "House of Helix — Minimalism Website", discipline: "Web & editorial", phase: "Active development", credit: "Originally created by Erik Williams. Ongoing development by Carlos Ochoa Manibusan.",
+    slug: "house-of-helix-minimalism", name: "House of Helix — Minimalism Website", discipline: "Web & editorial", phase: "Active development", credit: "Originally created by Erik Williams.",
     summary: "The House of Helix product and editorial website, including the Journal and mailing-list signup.",
     snapshotAlt: "A minimal product display, an editorial journal, and a mailing-list envelope.",
     story: "A brand site that brings together product information and an editorial Journal. Its release checks cover article presentation, author attribution, publication dates, and the scheduled mailing-list sync.",
-    focus: "Check the released Journal with Carlos and verify that article metadata and signup synchronization work as intended.",
+    focus: "Check the released Journal and verify that article metadata and signup synchronization work as intended.",
   },
   {
     slug: "mobius-godmode", name: "Mobius Godmode", discipline: "Tools & infrastructure", phase: "Blocked",
