@@ -11,6 +11,10 @@ type Project = {
   paused?: boolean;
   credit?: string;
   repository?: string;
+  website?: {
+    url: string;
+    label: "Visit live site" | "View live demo" | "View storefront preview";
+  };
   summary: string;
   snapshotAlt: string;
   story: string;
@@ -21,6 +25,7 @@ type Project = {
 export const projects: readonly Project[] = [
   {
     slug: "advanced-sequence", name: "Advanced Sequence Website", discipline: "Commerce", phase: "Active development",
+    website: { url: "https://advancedsequence.com/", label: "Visit live site" },
     summary: "WordPress and WooCommerce storefront development with an emphasis on reliable releases.",
     snapshotAlt: "A desktop storefront and mobile checkout beside a release checklist.",
     story: "Advanced Sequence pairs work on the storefront experience with a staging process for evaluating theme changes. Product pages, mobile navigation, and checkout are checked together against the same release candidate.",
@@ -73,6 +78,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "house-of-helix-minimalism", name: "House of Helix — Minimalism Website", discipline: "Web & editorial", phase: "Active development", credit: "Originally created by Erik Williams.",
+    website: { url: "https://houseofhelixpeptides.com/", label: "Visit live site" },
     summary: "The House of Helix product and editorial website, including the Journal and mailing-list signup.",
     snapshotAlt: "A minimal product display, an editorial journal, and a mailing-list envelope.",
     story: "A brand site that brings together product information and an editorial Journal. Its release checks cover article presentation, author attribution, publication dates, and the scheduled mailing-list sync.",
@@ -125,6 +131,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "terp-hero", name: "TERP HERO", discipline: "Commerce", phase: "Pre-release",
+    website: { url: "https://terp-hero-staging.dev40.workers.dev/", label: "View storefront preview" },
     summary: "A terpene storefront with a Cloudflare preview and a planned WordPress commerce release.",
     snapshotAlt: "A storefront catalog with retail packaging and a batch document card.",
     story: "The storefront preview supports design review while the WordPress release is being prepared. Launch work covers checkout flows and publishing the correct batch document with each product.",
@@ -149,6 +156,7 @@ export const projects: readonly Project[] = [
   {
     slug: "contentforge", name: "ContentForge", discipline: "Web & editorial", phase: "Pre-release",
     repository: "https://github.com/EPW80/contentforge",
+    website: { url: "https://contentforge-henna.vercel.app/", label: "View live demo" },
     summary: "A multi-tenant publishing platform with a shared CMS and a separate reader site for each publication.",
     snapshotAlt: "An editorial dashboard beside two publication layouts with distinct cover art.",
     story: "ContentForge uses Payload CMS, Next.js, and PostgreSQL. Editors manage posts and media within their own publication, while public pages refresh when relevant content changes. Integration tests exercise access boundaries between tenants.",

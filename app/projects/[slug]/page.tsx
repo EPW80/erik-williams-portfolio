@@ -43,6 +43,12 @@ export default async function ProjectPage({ params }: PageProps) {
             <div><dt className="mono">Lifecycle</dt><dd>{project.phase}</dd></div>
             {project.paused && <div><dt className="mono">Reporting</dt><dd>Paused</dd></div>}
             {project.credit && <div><dt className="mono">Project credit</dt><dd>{project.credit}</dd></div>}
+            {project.website && (
+              <div>
+                <dt className="mono">Website</dt>
+                <dd><a className="text-link" href={project.website.url}>{project.website.label} <span aria-hidden="true">↗</span></a></dd>
+              </div>
+            )}
             {project.repository && (
               <div>
                 <dt className="mono">Source code</dt>
