@@ -1,6 +1,6 @@
 # Erik Williams portfolio
 
-A static Next.js portfolio with 15 projects from Erik Williams’s Notion portfolio. The project data reflects the December 2, 2026 snapshot. Inca Trail is outside the portfolio scope.
+A static Next.js portfolio with 18 projects from Erik Williams’s Notion portfolio and public GitHub repositories. The Notion entries reflect the December 2, 2026 snapshot. Inca Trail is outside the portfolio scope.
 
 ## Run locally
 

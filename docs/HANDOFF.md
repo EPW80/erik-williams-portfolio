@@ -2,7 +2,7 @@
 
 ## Project baseline
 
-The portfolio is a local draft built with the Next.js App Router, React, TypeScript, and plain CSS. It has a homepage, 15 individual project pages, and a custom 404 page. The homepage includes selected work, a project index with category filters, and an About section. The site can run on a static host. Project descriptions, status, credit, and focus are maintained as a manually curated snapshot from Notion.
+The portfolio uses the Next.js App Router, React, TypeScript, and plain CSS. It has a homepage, 18 individual project pages, and a custom 404 page. The homepage includes selected work, a project index with category filters, and an About section. The site can run on a static host. Project descriptions, status, credit, and focus are curated from Notion and public GitHub repositories.
 
 ## Source map
 
@@ -68,7 +68,7 @@ Workers Builds uses its own build token for the deployment. The site has no buil
 ## Verification checklist
 
 - Run `npm ci`, `npm run lint`, and `npm run build` from a clean checkout.
-- Confirm the index shows 15 projects on All and excludes Inca Trail. Test every category with the keyboard and verify the selected state and matching count.
+- Confirm the index shows 18 projects on All and excludes Inca Trail. Test every category with the keyboard and verify the selected state and matching count.
 - Open every project URL directly from the static build. Check that page titles match the index and the lifecycle appears on each route.
 - Follow the related link from PepCalculator to Pep Intel and return to the index. Check original creator credit on Helix Verify and House of Helix.
 - Check the homepage and project detail at phone, tablet, and desktop widths. Confirm artwork loads, focus is visible, and the pages stay within the viewport.

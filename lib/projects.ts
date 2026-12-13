@@ -10,6 +10,7 @@ type Project = {
   phase: Phase;
   paused?: boolean;
   credit?: string;
+  repository?: string;
   summary: string;
   snapshotAlt: string;
   story: string;
@@ -128,6 +129,30 @@ export const projects: readonly Project[] = [
     snapshotAlt: "A storefront catalog with retail packaging and a batch document card.",
     story: "The storefront preview supports design review while the WordPress release is being prepared. Launch work covers checkout flows and publishing the correct batch document with each product.",
     focus: "Verify shipping, age verification, payments, taxes, and refunds on staging, then confirm product documents match the approved catalog.",
+  },
+  {
+    slug: "cutquote", name: "CutQuote", discipline: "Commerce", phase: "Pre-release",
+    repository: "https://github.com/EPW80/cutquote",
+    summary: "A fabrication quoting portal that turns a DXF part drawing into an itemized estimate.",
+    snapshotAlt: "A machined bracket beside its CAD outline and an itemized quote.",
+    story: "CutQuote pairs a Next.js customer portal with an Express API. The pricing engine uses part geometry, materials, and quantity to calculate a quote. The portal also extracts job specs from text so customers can review and reuse them in the quote form.",
+    focus: "Walk through the sample drawings to show how geometry and quantity affect pricing, then follow a quote through order acceptance.",
+  },
+  {
+    slug: "partflow", name: "PartFlow", discipline: "Tools & infrastructure", phase: "Active development",
+    repository: "https://github.com/EPW80/partflow",
+    summary: "A supply-chain data platform with tested pipelines and a supplier lead-time forecast.",
+    snapshotAlt: "Supplier and shipment records feed a warehouse dashboard with a lead-time chart.",
+    story: "PartFlow uses synthetic operations data to demonstrate the path from ingestion to reporting. Airflow orchestrates the pipeline, dbt defines and tests metrics in PostgreSQL, and a model forecasts supplier lead times.",
+    focus: "Surface the existing KPI models in dashboards and a self-service interface while keeping metric definitions in the warehouse.",
+  },
+  {
+    slug: "contentforge", name: "ContentForge", discipline: "Web & editorial", phase: "Pre-release",
+    repository: "https://github.com/EPW80/contentforge",
+    summary: "A multi-tenant publishing platform with a shared CMS and a separate reader site for each publication.",
+    snapshotAlt: "An editorial dashboard beside two publication layouts with distinct cover art.",
+    story: "ContentForge uses Payload CMS, Next.js, and PostgreSQL. Editors manage posts and media within their own publication, while public pages refresh when relevant content changes. Integration tests exercise access boundaries between tenants.",
+    focus: "Demonstrate the publishing flow with two demo publications and verify that editing one leaves the other publication’s content intact.",
   },
 ];
 
