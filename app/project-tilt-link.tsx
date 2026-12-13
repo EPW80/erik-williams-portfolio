@@ -30,10 +30,17 @@ function resetPointer({ currentTarget }: PointerEvent<HTMLDivElement>) {
   currentTarget.style.removeProperty("--card-hover");
 }
 
-export function ProjectTiltLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+export function ProjectTiltLink({ href, className, action, children }: {
+  href: string;
+  className: string;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
+  const projectLink = <Link className={className} href={href} prefetch={false}>{children}</Link>;
+
   return (
     <div className="project-tilt-frame" onPointerEnter={trackPointer} onPointerMove={trackPointer} onPointerLeave={resetPointer} onPointerCancel={resetPointer}>
-      <Link className={className} href={href} prefetch={false}>{children}</Link>
+      {action ? <div className="project-row-surface">{projectLink}{action}</div> : projectLink}
     </div>
   );
 }

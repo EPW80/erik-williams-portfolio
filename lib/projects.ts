@@ -14,7 +14,7 @@ type Project = {
   demo?: string;
   website?: {
     url: string;
-    label: "Visit live site" | "View live demo" | "View storefront preview";
+    label: "Visit live site" | "View storefront preview";
   };
   summary: string;
   snapshotAlt: string;
@@ -141,7 +141,7 @@ export const projects: readonly Project[] = [
   {
     slug: "cutquote", name: "CutQuote", discipline: "Commerce", phase: "Pre-release",
     repository: "https://github.com/EPW80/cutquote",
-    website: { url: "/demos/cutquote/", label: "View live demo" },
+    demo: "/demos/cutquote/",
     summary: "A fabrication quoting portal that turns a DXF part drawing into an itemized estimate.",
     snapshotAlt: "A machined bracket beside its CAD outline and an itemized quote.",
     story: "CutQuote pairs a Next.js customer portal with an Express API. The pricing engine uses part geometry, materials, and quantity to calculate a quote. The portal also extracts job specs from text so customers can review and reuse them in the quote form.",
@@ -150,7 +150,7 @@ export const projects: readonly Project[] = [
   {
     slug: "partflow", name: "PartFlow", discipline: "Tools & infrastructure", phase: "Active development",
     repository: "https://github.com/EPW80/partflow",
-    website: { url: "/demos/partflow/", label: "View live demo" },
+    demo: "/demos/partflow/",
     summary: "A supply-chain data platform with tested pipelines and a supplier lead-time forecast.",
     snapshotAlt: "Supplier and shipment records feed a warehouse dashboard with a lead-time chart.",
     story: "PartFlow uses synthetic operations data to demonstrate the path from ingestion to reporting. Airflow orchestrates the pipeline, dbt defines and tests metrics in PostgreSQL, and a model forecasts supplier lead times.",

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { disciplines, projectHref, projects, projectSnapshotSrc } from "../lib/projects";
 import { ProjectTiltLink } from "./project-tilt-link";
 
@@ -27,7 +28,16 @@ export function ProjectIndex() {
       <ul className="project-list">
         {visibleProjects.map((project) => (
           <li key={project.slug}>
-            <ProjectTiltLink className="project-row" href={projectHref(project.slug)}>
+            <ProjectTiltLink
+              className="project-row"
+              href={projectHref(project.slug)}
+              action={project.demo && (
+                <Link className="button-secondary project-row-demo" href={project.demo} prefetch={false}
+                  aria-label={`View Live Demo for ${project.name}`}>
+                  View Live Demo
+                </Link>
+              )}
+            >
               <div className="project-thumbnail">
                 <Image src={projectSnapshotSrc(project.slug, "thumb")} alt="" width={240} height={160} unoptimized />
               </div>
