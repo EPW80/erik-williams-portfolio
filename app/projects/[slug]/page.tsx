@@ -55,6 +55,14 @@ export default async function ProjectPage({ params }: PageProps) {
                 <dd><a className="text-link" href={project.website.url}>{project.website.label} <span aria-hidden="true">↗</span></a></dd>
               </div>
             )}
+            {!!project.deployments?.length && (
+              <div>
+                <dt className="mono">Deployments</dt>
+                {project.deployments.map(({ url, label }) => (
+                  <dd key={url}><a className="text-link" href={url}>{label} <span aria-hidden="true">↗</span></a></dd>
+                ))}
+              </div>
+            )}
             {project.repository && (
               <div>
                 <dt className="mono">Source code</dt>

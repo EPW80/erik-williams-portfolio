@@ -31,15 +31,25 @@ export function ProjectIndex() {
             <ProjectTiltLink
               className="project-row"
               href={projectHref(project.slug)}
-              action={project.demo && (
-                <Link className="button-secondary project-row-demo" href={project.demo} prefetch={false}
-                  aria-label={`View Live Demo for ${project.name}`}>
-                  View Live Demo
-                  <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"
-                    fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3.5 10.5l7-7m-5 0h5v5" />
-                  </svg>
-                </Link>
+              action={(project.demo || project.deployments?.length) && (
+                <div className="project-row-actions">
+                  {project.demo && (
+                    <Link className="button-secondary project-row-demo" href={project.demo} prefetch={false}
+                      aria-label={`View Live Demo for ${project.name}`}>
+                      View Live Demo
+                      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"
+                        fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M3.5 10.5l7-7m-5 0h5v5" />
+                      </svg>
+                    </Link>
+                  )}
+                  {project.deployments?.map(({ url, label }) => (
+                    <a key={url} className="text-link project-deployment-link" href={url}
+                      aria-label={`${project.name} ${label.toLowerCase()}`}>
+                      {label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
               )}
             >
               <div className="project-thumbnail">

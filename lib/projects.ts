@@ -12,6 +12,7 @@ type Project = {
   credit?: string;
   repository?: string;
   demo?: string;
+  deployments?: readonly { url: string; label: string }[];
   website?: {
     url: string;
     label: "Visit live site" | "View storefront preview";
@@ -43,6 +44,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "all-things-terpenes", name: "All Things Terpenes", discipline: "Web & editorial", phase: "Active development",
+    deployments: [{ url: "https://all-things-terpenes-staging.dev40.workers.dev/", label: "Staging site" }],
     summary: "A searchable terpene reference library with a source-checking workflow for editorial drafts.",
     snapshotAlt: "An open botanical field guide next to a magnifying glass and source cards.",
     story: "The library pairs public-facing reference material with a research desk for reviewing draft claims. Editorial records connect claims to primary citations and preserve the date and outcome of each review.",
@@ -50,6 +52,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "cogni-vault", name: "Cogni-Vault", discipline: "Tools & infrastructure", phase: "Pre-release",
+    deployments: [{ url: "https://data-bank-staging.dev40.workers.dev/", label: "Staging API" }],
     summary: "A shared data and operations backend for House of Helix.",
     snapshotAlt: "A shared document archive with records passing through an approval gate.",
     story: "Also called Data Bank, Cogni-Vault gives authorized assistants a shared place to work with documents and operational records. Its approval flows keep sensitive actions under human control.",
@@ -57,6 +60,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "compound-reference", name: "Compound Reference", discipline: "Tools & infrastructure", phase: "Pre-release",
+    deployments: [{ url: "https://compound-reference-staging.dev40.workers.dev/", label: "Staging API (restricted)" }],
     summary: "A Go content service designed to supply structured, sourced reference data to Pep Intel.",
     snapshotAlt: "Reference cards collect related terms and citations into an organized catalog.",
     story: "The project defines a backend interface for compound records, synonyms, and citations. Pep Intel can use versioned data from the service when generating its editorial pages.",
@@ -65,6 +69,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "dope-made", name: "Dope Made", discipline: "Web & editorial", phase: "Pre-release",
+    deployments: [{ url: "https://dope-made-staging.dev40.workers.dev/", label: "Staging site" }],
     summary: "A web experience with newsletter signup, search, and a Cloudflare staging workflow.",
     snapshotAlt: "An editorial page alongside search results and a newsletter envelope.",
     story: "Dope Made brings together the homepage, search, and a permission-based newsletter. The staging tests cover the reader journey from signup through confirmation and unsubscribe.",
@@ -87,6 +92,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "mobius-godmode", name: "Mobius Godmode", discipline: "Tools & infrastructure", phase: "Blocked",
+    deployments: [{ url: "https://mobius-staging.dev40.workers.dev/", label: "Staging site (restricted)" }],
     summary: "A workspace for producing reviewable prototypes and handing them off to developers.",
     snapshotAlt: "Overlapping prototype screens with a review annotation and a handoff document.",
     story: "Mobius Godmode organizes prototype work around review and handoff. The application has a separate deployment workflow so prototype review and release approval happen as distinct steps.",
@@ -102,6 +108,10 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "pep-intel", name: "Pep Intel", discipline: "Web & editorial", phase: "Pre-release",
+    deployments: [
+      { url: "https://pep-intel.dev40.workers.dev/", label: "Live site" },
+      { url: "https://pep-intel-staging.dev40.workers.dev/", label: "Staging site (restricted)" },
+    ],
     summary: "An editorial reference site with search, news filters, and a dedicated calculator page.",
     snapshotAlt: "An editorial reference page with search, filter tabs, and a calculator shortcut.",
     story: "Pep Intel provides the editorial interface and houses PepCalculator on a dedicated page. A planned publishing integration will bring structured source data into the site from Compound Reference.",
@@ -110,6 +120,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "pep-calculator", name: "PepCalculator", discipline: "Tools & infrastructure", phase: "Pre-release",
+    deployments: [{ url: "https://pep-intel.dev40.workers.dev/peptide-calculator/", label: "Open calculator" }],
     summary: "A browser-based utility with its own dedicated page inside Pep Intel.",
     snapshotAlt: "A browser calculator with distinct input and result areas.",
     story: "PepCalculator is maintained within the Pep Intel codebase. The calculator keeps inputs in the browser, and synthetic fixtures cover conversion, rounding, and invalid inputs.",
@@ -118,6 +129,10 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "smoke-show-labs", name: "Smoke Show Labs — Website Rework", discipline: "Web & editorial", phase: "Pre-release", paused: true,
+    deployments: [
+      { url: "https://smokeshow-web-staging.dev40.workers.dev/", label: "Staging site" },
+      { url: "https://smokeshow-blog-api-staging.dev40.workers.dev/", label: "Staging blog API (restricted)" },
+    ],
     summary: "A site rework that includes the Smoke Signals blog, wholesale inquiries, and VIP Text Club signup.",
     snapshotAlt: "An editorial spread paired with an inquiry envelope and a text-message card.",
     story: "The rework brings published content and customer inquiries into a single website. Wholesale leads and text club signups have separate journeys with their own confirmation and delivery checks.",
@@ -125,6 +140,10 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "sugar-menu", name: "Sugar Menu", discipline: "Web & editorial", phase: "Pre-release",
+    deployments: [
+      { url: "https://sugarmenu-preview.dev40.workers.dev/", label: "Site preview" },
+      { url: "https://sugarmenu-staging.dev40.workers.dev/", label: "Staging site" },
+    ],
     summary: "A Sanity-backed site with editorial previews and a confirmation-based newsletter.",
     snapshotAlt: "A lifestyle magazine beside a browser preview and a confirmation envelope.",
     story: "Sugar Menu uses Sanity for published content and a Worker for the site preview. Recent work covers the homepage introduction, concurrent editor saves, and cache behavior.",
@@ -132,7 +151,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "terp-hero", name: "TERP HERO", discipline: "Commerce", phase: "Pre-release",
-    website: { url: "https://terp-hero-staging.dev40.workers.dev/", label: "View storefront preview" },
+    deployments: [{ url: "https://terp-hero-staging.dev40.workers.dev/", label: "View storefront preview" }],
     summary: "A terpene storefront with a Cloudflare preview and a planned WordPress commerce release.",
     snapshotAlt: "A storefront catalog with retail packaging and a batch document card.",
     story: "The storefront preview supports design review while the WordPress release is being prepared. Launch work covers checkout flows and publishing the correct batch document with each product.",
