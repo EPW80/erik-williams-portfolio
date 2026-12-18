@@ -12,7 +12,7 @@ type Project = {
   credit?: string;
   repository?: string;
   demo?: string;
-  deployments?: readonly { url: string; label: string }[];
+  deployments?: readonly { url: string; label: string; prominent?: boolean }[];
   website?: {
     url: string;
     label: "Visit live site" | "View storefront preview";
@@ -187,7 +187,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "sugar-daddy", name: "Sugar Daddy", discipline: "Web & editorial", phase: "Live",
-    deployments: [{ url: "https://sugar-daddy.dev40.workers.dev/", label: "Live site" }],
+    deployments: [{ url: "https://sugar-daddy.dev40.workers.dev/", label: "Live site", prominent: true }],
     summary: "A men’s wellness publication with a newsletter and topical guides on training, sleep, mental health, and grooming.",
     snapshotAlt: "Sugar Daddy brand artwork with cream lettering on a textured burgundy background.",
     story: "The site organizes its editorial content by topic and gives readers a newsletter signup with email confirmation. The public site runs on Cloudflare Workers.",
@@ -196,7 +196,7 @@ export const projects: readonly Project[] = [
   {
     slug: "molten-pour", name: "Molten Pour", discipline: "Commerce", phase: "Live",
     repository: "https://github.com/EPW80/moltenpour",
-    deployments: [{ url: "https://moltenpour.fly.dev/", label: "Live site" }],
+    deployments: [{ url: "https://moltenpour.fly.dev/", label: "Live site", prominent: true }],
     summary: "An interactive WebGL experience that turns a simulated molten-metal pour into a collectible sigil and printable certificate.",
     snapshotAlt: "Molten metal forms a gold splatter beside a laptop and a certificate embossed with the same sigil.",
     story: "The WebGL simulation captures motion from each pour. TypeScript and Go share a test corpus for the sigil calculation, and the backend records each result in a SQLite ledger on Fly.io.",

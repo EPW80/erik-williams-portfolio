@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projectHref, projects, projectSnapshotSrc } from "../../../lib/projects";
+import { ProjectActionLink } from "../../project-action-link";
 import { ProjectIllustration } from "../../project-illustration";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -58,8 +59,12 @@ export default async function ProjectPage({ params }: PageProps) {
             {!!project.deployments?.length && (
               <div>
                 <dt className="mono">Deployments</dt>
-                {project.deployments.map(({ url, label }) => (
-                  <dd key={url}><a className="text-link" href={url}>{label} <span aria-hidden="true">↗</span></a></dd>
+                {project.deployments.map(({ url, label, prominent }) => (
+                  <dd key={url}>
+                    {prominent
+                      ? <ProjectActionLink href={url} label={label} />
+                      : <a className="text-link" href={url}>{label} <span aria-hidden="true">↗</span></a>}
+                  </dd>
                 ))}
               </div>
             )}
