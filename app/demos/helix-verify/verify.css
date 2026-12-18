@@ -1,0 +1,92 @@
+.verify.demo { padding-top: 26px; }
+.verify .demo-heading { padding-block: clamp(22px, 3vw, 44px); }
+.verify .demo-heading h1 { font-size: clamp(2.8rem, 6vw, 5.6rem); }
+.verify .demo-heading > p:last-child { font-size: 1rem; max-width: 56ch; }
+.verify button { cursor: pointer; border: 0; font: inherit; font-weight: 750; min-height: 44px; }
+.verify button.button-primary { justify-content: center; gap: 10px; font-size: 0.9rem; }
+.hv-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hv-line, .hv-data > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+.hv-reset { background: transparent; color: var(--accent); padding: 0 4px; }
+.hv-reset:hover { text-decoration: underline; }
+.verify form { margin: 22px 0 28px; }
+.hv-entry { display: flex; flex-wrap: wrap; gap: 8px; }
+.hv-entry input { flex: 1 0 135px; font: 1rem "IBM Plex Mono", monospace; }
+.hv-entry button { flex: auto; }
+#hv-message:not(:empty) { margin-top: 10px; color: var(--accent); }
+.hv-entry:has([aria-invalid="true"]) + #hv-message { color: #ffba9c; }
+.hv-samples { margin-top: 10px; }
+.hv-samples button {
+  background: transparent;
+  color: var(--ink);
+  width: 100%;
+  padding: 14px 6px;
+  border-top: 1px solid var(--stroke);
+  font-size: 0.94rem;
+}
+.hv-samples button:is(:hover, [aria-pressed="true"]) { color: var(--accent); background: var(--canvas); }
+.verify i { display: inline-block; width: 14px; height: 14px; margin-right: 10px; vertical-align: -1px; border: 1px solid #ffffff55; }
+.hv-record {
+  padding: clamp(16px, 2.6vw, 32px);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--stroke);
+  background: radial-gradient(circle, #46533c80 0.8px, transparent 1px) 0 0 / 13px 13px, #161c15;
+}
+.hv-placeholder { max-width: 32ch; margin-block: 20px; text-align: center; }
+.hv-placeholder svg { color: var(--accent); }
+.hv-placeholder h2 { margin: 22px 0 8px; font-size: 1.65rem; letter-spacing: -0.04em; }
+.hv-placeholder p { line-height: 1.55; font-size: 0.94rem; }
+.hv-ticket, .hv-sheet {
+  color: #1a2923;
+  background: #f7f7ef;
+  font-variant-numeric: tabular-nums;
+  padding: clamp(16px, 2vw, 26px);
+}
+.hv-ticket { width: min(100%, 400px); box-shadow: 0 12px 35px #0004; }
+.hv-ticket .mono, .hv-sheet .mono { font-size: 0.69rem; }
+.hv-expired, .hv-verified { padding: 5px 9px; font-weight: 700; }
+.hv-expired { color: #80300e; background: #ffdfbd; }
+.hv-verified { color: #12553b; background: #d6edda; }
+.hv-swatch { height: 52px; margin-block: 18px 12px; background-image: linear-gradient(105deg, transparent 60%, #ffffff30 60% 80%, #ffffff80 80%); }
+.hv-ticket h2, .hv-sheet h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -0.05em; margin: 6px 0 16px; }
+.hv-data { font-size: 0.9rem; margin: 14px 0; }
+.hv-data > div { border-top: 1px solid #ced4c9; padding: 8px 0; }
+.hv-data dd { font-weight: 750; }
+.hv-ticket button.button-primary, .hv-back { width: 100%; background: #1a2923; color: white; }
+.hv-ticket button.button-primary:hover, .hv-back:hover { background: #2f513e; }
+.hv-ticket :focus-visible { outline-color: #196244; outline-offset: 2px; }
+.verify dialog {
+  width: min(540px, calc(100% - 24px));
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0;
+  border: 0;
+  overscroll-behavior: contain;
+}
+.verify dialog::backdrop { background: #080d0bc9; }
+body:has(.verify dialog[open]) { overflow: hidden; }
+.hv-sheet { border-top: 6px solid #355e4b; }
+.hv-sheet .hv-close { background: transparent; color: inherit; width: 44px; font-size: 1.6rem; }
+.hv-sheet h2 { margin-bottom: 6px; }
+.hv-disclaimer { color: #784123; font-weight: 700; font-size: 0.84rem; }
+.hv-product { margin-top: 20px; }
+.hv-sheet table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.87rem; }
+.hv-sheet :is(th, td) { padding: 10px 4px; border-bottom: 1px solid #ced4c9; }
+.hv-sheet th:first-child { text-align: left; }
+.hv-sheet thead { background: #e6ebe1; }
+.hv-sheet small { color: #465e50; font-weight: 500; }
+.hv-note { margin-block: 16px; font-size: 0.88rem; line-height: 1.5; }
+@media (max-width: 780px) {
+  .hv-work { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .verify form { margin: 12px 0 20px; }
+  .hv-samples button { padding: 12px 2px; font-size: 0.87rem; }
+  .hv-samples .mono { font-size: 0.68rem; }
+  .hv-placeholder svg { width: 88px; height: 64px; }
+  .hv-placeholder { margin-block: 6px; }
+  .hv-placeholder h2 { margin-top: 10px; font-size: 1.35rem; }
+}
+@media (max-width: 420px) {
+  .hv-entry button { width: 100%; }
+  .hv-sheet small { display: block; }
+  .hv-sheet table { font-size: 0.8rem; }
+}
