@@ -60,7 +60,6 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "compound-reference", name: "Compound Reference", discipline: "Tools & infrastructure", phase: "Pre-release",
-    deployments: [{ url: "https://compound-reference-staging.dev40.workers.dev/", label: "Staging API", prominent: true }],
     summary: "A Go content service designed to supply structured, sourced reference data to Pep Intel.",
     snapshotAlt: "Reference cards collect related terms and citations into an organized catalog.",
     story: "The project defines a backend interface for compound records, synonyms, and citations. Pep Intel can use versioned data from the service when generating its editorial pages.",
@@ -92,7 +91,6 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "mobius-godmode", name: "Mobius Godmode", discipline: "Tools & infrastructure", phase: "Blocked",
-    deployments: [{ url: "https://mobius-staging.dev40.workers.dev/", label: "Staging site", prominent: true }],
     summary: "A workspace for producing reviewable prototypes and handing them off to developers.",
     snapshotAlt: "Overlapping prototype screens with a review annotation and a handoff document.",
     story: "Mobius Godmode organizes prototype work around review and handoff. The application has a separate deployment workflow so prototype review and release approval happen as distinct steps.",
@@ -108,10 +106,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "pep-intel", name: "Pep Intel", discipline: "Web & editorial", phase: "Pre-release",
-    deployments: [
-      { url: "https://pep-intel.dev40.workers.dev/", label: "Live site" },
-      { url: "https://pep-intel-staging.dev40.workers.dev/", label: "Staging site", prominent: true },
-    ],
+    deployments: [{ url: "https://pep-intel.dev40.workers.dev/", label: "Live site" }],
     summary: "An editorial reference site with search, news filters, and a dedicated calculator page.",
     snapshotAlt: "An editorial reference page with search, filter tabs, and a calculator shortcut.",
     story: "Pep Intel provides the editorial interface and houses PepCalculator on a dedicated page. A planned publishing integration will bring structured source data into the site from Compound Reference.",
@@ -129,10 +124,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "smoke-show-labs", name: "Smoke Show Labs — Website Rework", discipline: "Web & editorial", phase: "Pre-release", paused: true,
-    deployments: [
-      { url: "https://smokeshow-web-staging.dev40.workers.dev/", label: "Staging site", prominent: true },
-      { url: "https://smokeshow-blog-api-staging.dev40.workers.dev/", label: "Staging blog API", prominent: true },
-    ],
+    deployments: [{ url: "https://smokeshow-web-staging.dev40.workers.dev/", label: "Staging site", prominent: true }],
     summary: "A site rework that includes the Smoke Signals blog, wholesale inquiries, and VIP Text Club signup.",
     snapshotAlt: "An editorial spread paired with an inquiry envelope and a text-message card.",
     story: "The rework brings published content and customer inquiries into a single website. Wholesale leads and text club signups have separate journeys with their own confirmation and delivery checks.",
