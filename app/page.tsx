@@ -11,10 +11,18 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow mono"><span className="accent-dot" aria-hidden="true" /> Project portfolio</p>
           <h1 id="home-title">Erik<br />Williams<span>.</span></h1>
+          <p className="hero-role">Full-Stack &amp; Backend Software Engineer</p>
           <p className="hero-description">Digital products, storefronts, and the systems behind them.</p>
           <div className="hero-actions">
             <a className="button-primary" href="#selected">Explore the work <span aria-hidden="true">↓</span></a>
-            <ResumeLink />
+            <div className="hero-connect">
+              <ResumeLink />
+              <nav className="hero-contact-links" aria-label="Contact and profiles">
+                <a href="mailto:ewilliamsIII@pm.me">Email</a>
+                <a href="https://github.com/EPW80">GitHub</a>
+                <a href="https://www.linkedin.com/in/erikparrawilliams/">LinkedIn</a>
+              </nav>
+            </div>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
