@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projectHref, projects, projectSnapshotSrc } from "../../../lib/projects";
-import { ProjectActionLink } from "../../project-action-link";
+import { ProjectActionLink, ProjectDemoLink } from "../../project-action-link";
 import { ProjectIllustration } from "../../project-illustration";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: PageProps) {
             {project.demo && (
               <div>
                 <dt className="mono">Interactive demo</dt>
-                <dd><Link className="text-link" href={project.demo}>View live demo <span aria-hidden="true">↗</span></Link></dd>
+                <dd><ProjectDemoLink href={project.demo} name={project.name} /></dd>
               </div>
             )}
             {project.website && (
