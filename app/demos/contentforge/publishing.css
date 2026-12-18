@@ -1,3 +1,7 @@
+@media (max-width: 25rem) {
+  .demo-heading .publishing-title { font-size: 13vw; }
+}
+
 .publishing-toolbar {
   display: flex;
   align-items: end;
