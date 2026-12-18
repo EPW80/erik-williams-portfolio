@@ -64,6 +64,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "advanced-sequence", name: "Advanced Sequence Website", discipline: "Commerce", phase: "Active development",
+    deployments: [{ url: "https://advancedsequence.com/", label: "Live site", prominent: true }],
     summary: "WordPress and WooCommerce storefront development with an emphasis on reliable releases.",
     snapshotAlt: "A desktop storefront and mobile checkout beside a release checklist.",
     story: "Advanced Sequence pairs work on the storefront experience with a staging process for evaluating theme changes. Product pages, mobile navigation, and checkout are checked together against the same release candidate.",
@@ -72,6 +73,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "cogni-vault", name: "Cogni-Vault", discipline: "Tools & infrastructure", phase: "Pre-release",
+    deployments: [{ url: "https://data-bank-staging.dev40.workers.dev/", label: "Staging API", prominent: true }],
     summary: "A shared data and operations backend for House of Helix.",
     snapshotAlt: "A shared document archive with records passing through an approval gate.",
     story: "Also called Data Bank, Cogni-Vault gives authorized assistants a shared place to work with documents and operational records. Its approval flows keep sensitive actions under human control.",
@@ -88,10 +90,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "sugar-menu", name: "Sugar Menu", discipline: "Web & editorial", phase: "Pre-release",
-    deployments: [
-      { url: "https://sugarmenu-preview.dev40.workers.dev/", label: "Site preview" },
-      { url: "https://sugarmenu-staging.dev40.workers.dev/", label: "Staging site", prominent: true },
-    ],
+    deployments: [{ url: "https://sugarmenu-preview.dev40.workers.dev/", label: "Live site", prominent: true }],
     summary: "A Sanity-backed site with editorial previews and a confirmation-based newsletter.",
     snapshotAlt: "A lifestyle magazine beside a browser preview and a confirmation envelope.",
     story: "Sugar Menu uses Sanity for published content and a Worker for the site preview. Recent work covers the homepage introduction, concurrent editor saves, and cache behavior.",
