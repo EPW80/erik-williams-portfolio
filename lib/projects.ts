@@ -64,11 +64,11 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "advanced-sequence", name: "Advanced Sequence Website", discipline: "Commerce", phase: "Active development",
-    deployments: [{ url: "https://advancedsequence.com/", label: "Live site", prominent: true }],
+    demo: "/demos/advanced-sequence/",
     summary: "WordPress and WooCommerce storefront development with an emphasis on reliable releases.",
     snapshotAlt: "A desktop storefront and mobile checkout beside a release checklist.",
     story: "Advanced Sequence pairs work on the storefront experience with a staging process for evaluating theme changes. Product pages, mobile navigation, and checkout are checked together against the same release candidate.",
-    focus: "Reconcile live theme changes with source control and verify the reviewed release on staging, including a rollback.",
+    focus: "Explore the storefront demo with sample products. Filter the catalog, compare product details, and try a simulated checkout on mobile.",
     related: ["affiliate-storefront-generator"],
   },
   {
