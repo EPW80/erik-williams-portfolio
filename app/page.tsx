@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { featuredProjectSlugs, getProject, projectHref, projectSnapshotSrc } from "../lib/projects";
+import { featuredProjects, projectHref, projectSnapshotSrc } from "../lib/projects";
 import { ProjectIndex } from "./project-index";
 import { ProjectTiltLink } from "./project-tilt-link";
 import { ResumeLink } from "./resume-link";
@@ -28,22 +28,18 @@ export default function Home() {
           <a className="text-link mono" href="#projects">View all projects <span aria-hidden="true">↘</span></a>
         </div>
         <div className="feature-grid">
-          {featuredProjectSlugs.map((slug) => {
-            const project = getProject(slug)!;
-
-            return (
-              <ProjectTiltLink className="feature-card" href={projectHref(slug)} key={slug}>
-                <div className="feature-art">
-                  <Image src={projectSnapshotSrc(slug)} alt="" width={1280} height={853} unoptimized />
-                </div>
-                <div className="feature-copy">
-                  <p className="mono">{project.discipline}</p>
-                  <h3>{project.name}<span className="project-arrow" aria-hidden="true">↗</span></h3>
-                  <p>{project.summary}</p>
-                </div>
-              </ProjectTiltLink>
-            );
-          })}
+          {featuredProjects.map(({ slug, name, summary, discipline }) => (
+            <ProjectTiltLink className="feature-card" href={projectHref(slug)} key={slug}>
+              <div className="feature-art">
+                <Image src={projectSnapshotSrc(slug)} alt="" width={1280} height={853} unoptimized />
+              </div>
+              <div className="feature-copy">
+                <p className="mono">{discipline}</p>
+                <h3>{name}<span className="project-arrow" aria-hidden="true">↗</span></h3>
+                <p>{summary}</p>
+              </div>
+            </ProjectTiltLink>
+          ))}
         </div>
       </section>
 
