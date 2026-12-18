@@ -1,7 +1,7 @@
 export const disciplines = ["Web & editorial", "Commerce", "Tools & infrastructure"] as const;
 
 export type Discipline = (typeof disciplines)[number];
-type Phase = "Active development" | "Pre-release" | "Blocked";
+type Phase = "Live" | "Active development" | "Pre-release" | "Blocked";
 
 type Project = {
   slug: string;
@@ -184,6 +184,23 @@ export const projects: readonly Project[] = [
     snapshotAlt: "An editorial dashboard beside two publication layouts with distinct cover art.",
     story: "ContentForge uses Payload CMS, Next.js, and PostgreSQL. Editors manage posts and media within their own publication, while public pages refresh when relevant content changes. Integration tests exercise access boundaries between tenants.",
     focus: "Try the publishing flow in the demo. Edit and publish a story in one publication, then switch to the other to see that its edition stays the same.",
+  },
+  {
+    slug: "sugar-daddy", name: "Sugar Daddy", discipline: "Web & editorial", phase: "Live",
+    deployments: [{ url: "https://sugar-daddy.dev40.workers.dev/", label: "Live site" }],
+    summary: "A men’s wellness publication with a newsletter and topical guides on training, sleep, mental health, and grooming.",
+    snapshotAlt: "Sugar Daddy brand artwork with cream lettering on a textured burgundy background.",
+    story: "The site organizes its editorial content by topic and gives readers a newsletter signup with email confirmation. The public site runs on Cloudflare Workers.",
+    focus: "Verify newsletter signup and confirmation across desktop and mobile layouts.",
+  },
+  {
+    slug: "molten-pour", name: "Molten Pour", discipline: "Commerce", phase: "Live",
+    repository: "https://github.com/EPW80/moltenpour",
+    deployments: [{ url: "https://moltenpour.fly.dev/", label: "Live site" }],
+    summary: "An interactive WebGL experience that turns a simulated molten-metal pour into a collectible sigil and printable certificate.",
+    snapshotAlt: "Molten metal forms a gold splatter beside a laptop and a certificate embossed with the same sigil.",
+    story: "The WebGL simulation captures motion from each pour. TypeScript and Go share a test corpus for the sigil calculation, and the backend records each result in a SQLite ledger on Fly.io.",
+    focus: "Verify that the browser preview, issued certificate, and collection entry show the same sigil for a sample pour.",
   },
 ];
 
