@@ -17,6 +17,7 @@ type Project = {
     url: string;
     label: "Live site" | "View storefront preview";
   };
+  stack: readonly [string, ...string[]];
   summary: string;
   snapshotAlt: string;
   story: string;
@@ -27,6 +28,7 @@ type Project = {
 export const projects: readonly Project[] = [
   {
     slug: "cutquote", name: "CutQuote", discipline: "Commerce", phase: "Pre-release",
+    stack: ["Next.js", "TypeScript", "Express", "Prisma", "SQLite", "Anthropic API"],
     repository: "https://github.com/EPW80/cutquote",
     demo: "/demos/cutquote/",
     summary: "A fabrication quoting portal that turns a DXF part drawing into an itemized estimate.",
@@ -36,6 +38,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "cogni-vault", name: "Cogni-Vault", discipline: "Tools & infrastructure", phase: "Pre-release",
+    stack: ["TypeScript", "Cloudflare Workers", "D1", "R2", "MCP", "Zod"],
     demo: "/demos/cogni-vault/",
     summary: "A shared data and operations backend for House of Helix.",
     snapshotAlt: "A shared document archive with records passing through an approval gate.",
@@ -44,6 +47,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "partflow", name: "PartFlow", discipline: "Tools & infrastructure", phase: "Active development",
+    stack: ["Python", "Apache Airflow", "dbt", "PostgreSQL", "scikit-learn", "Docker"],
     repository: "https://github.com/EPW80/partflow",
     demo: "/demos/partflow/",
     summary: "A supply-chain data platform with tested pipelines and a supplier lead-time forecast.",
@@ -53,6 +57,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "contentforge", name: "ContentForge", discipline: "Web & editorial", phase: "Pre-release",
+    stack: ["Next.js", "React", "Payload CMS", "PostgreSQL", "Tailwind CSS", "Vitest"],
     repository: "https://github.com/EPW80/contentforge",
     demo: "/demos/contentforge/",
     website: { url: "https://contentforge-henna.vercel.app/", label: "Live site" },
@@ -63,6 +68,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "advanced-sequence", name: "Advanced Sequence Website", discipline: "Commerce", phase: "Active development",
+    stack: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
     demo: "/demos/advanced-sequence/",
     summary: "WordPress and WooCommerce storefront development with an emphasis on reliable releases.",
     snapshotAlt: "A desktop storefront and mobile checkout beside a release checklist.",
@@ -72,6 +78,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "helix-verify", name: "Helix Verify", discipline: "Tools & infrastructure", phase: "Pre-release", paused: true, credit: "Originally created by Erik Williams",
+    stack: ["WordPress", "PHP", "WooCommerce", "MariaDB", "PHPUnit"],
     demo: "/demos/helix-verify/",
     summary: "A WordPress plugin for looking up product batches and their certificates of analysis.",
     snapshotAlt: "A product batch label is linked to a certificate with a verification check.",
@@ -80,6 +87,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "pep-intel", name: "Pep Intel", discipline: "Web & editorial", phase: "Pre-release",
+    stack: ["Next.js", "React", "TypeScript", "Cloudflare Workers"],
     deployments: [{ url: "https://pep-intel.dev40.workers.dev/", label: "Live site", prominent: true }],
     summary: "An editorial reference site with search, news filters, and a dedicated calculator page.",
     snapshotAlt: "An editorial reference page with search, filter tabs, and a calculator shortcut.",
@@ -89,6 +97,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "molten-pour", name: "Molten Pour", discipline: "Commerce", phase: "Live",
+    stack: ["TypeScript", "WebGL", "Go", "SQLite", "Fly.io"],
     repository: "https://github.com/EPW80/moltenpour",
     deployments: [{ url: "https://moltenpour.fly.dev/", label: "Live site", prominent: true }],
     summary: "An interactive WebGL experience that turns a simulated molten-metal pour into a collectible sigil and printable certificate.",
