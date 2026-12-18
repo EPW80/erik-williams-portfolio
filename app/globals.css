@@ -178,6 +178,8 @@ a { color: inherit; text-decoration: none; }
 .detail-summary { max-width: 54ch; color: var(--dim); font-size: clamp(1rem, 2.1vw, 1.45rem); line-height: 1.5; }
 .detail-snapshot { margin: 0 0 24px; }
 .detail-snapshot figcaption { margin-top: 8px; font-size: 0.65rem; }
+.detail-video { width: min(100%, 640px); margin-inline: auto; }
+.detail-video video { display: block; width: 100%; height: auto; border: 1px solid var(--stroke); background: var(--panel); }
 .detail-snapshot-link { display: block; position: relative; cursor: zoom-in; }
 .detail-snapshot-action {
   position: absolute;

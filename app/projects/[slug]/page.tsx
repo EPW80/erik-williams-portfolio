@@ -36,7 +36,25 @@ export default async function ProjectPage({ params }: PageProps) {
         <p className="detail-summary">{project.summary}</p>
       </div>
 
-      <ProjectIllustration src={projectSnapshotSrc(project.slug)} alt={project.snapshotAlt} />
+      {project.introVideo ? (
+        <figure className="detail-snapshot detail-video">
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            width={1200}
+            height={1200}
+            poster={projectSnapshotSrc(project.slug)}
+            aria-labelledby="project-intro-caption"
+          >
+            <source src={project.introVideo} type="video/mp4" />
+            <a className="text-link" href={project.introVideo}>Open the intro video</a>
+          </video>
+          <figcaption id="project-intro-caption" className="mono muted">Intro video · 9 seconds</figcaption>
+        </figure>
+      ) : (
+        <ProjectIllustration src={projectSnapshotSrc(project.slug)} alt={project.snapshotAlt} />
+      )}
 
       <div className="detail-content">
         <aside className="detail-meta" aria-label="Project information">
@@ -81,10 +99,12 @@ export default async function ProjectPage({ params }: PageProps) {
             <h2>The project</h2>
             <p>{project.story}</p>
           </section>
-          <section>
-            <h2>Next step</h2>
-            <p>{project.focus}</p>
-          </section>
+          {project.focus && (
+            <section>
+              <h2>Next step</h2>
+              <p>{project.focus}</p>
+            </section>
+          )}
           {relatedProjects.length > 0 && (
             <section>
               <h2>Related projects</h2>

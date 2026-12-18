@@ -1,4 +1,4 @@
-export const disciplines = ["Web & editorial", "Commerce", "Tools & infrastructure"] as const;
+export const disciplines = ["Web & editorial", "Commerce", "Tools & infrastructure", "Digital art"] as const;
 
 export type Discipline = (typeof disciplines)[number];
 type Phase = "Live" | "Active development" | "Pre-release" | "Blocked";
@@ -12,6 +12,7 @@ type Project = {
   credit?: string;
   repository?: string;
   demo?: string;
+  introVideo?: string;
   deployments?: readonly { url: string; label: string; prominent?: boolean }[];
   website?: {
     url: string;
@@ -20,7 +21,7 @@ type Project = {
   summary: string;
   snapshotAlt: string;
   story: string;
-  focus: string;
+  focus?: string;
   related?: readonly string[];
 };
 
@@ -193,6 +194,13 @@ export const projects: readonly Project[] = [
     snapshotAlt: "Molten metal forms a gold splatter beside a laptop and a certificate embossed with the same sigil.",
     story: "The WebGL simulation captures motion from each pour. TypeScript and Go share a test corpus for the sigil calculation, and the backend records each result in a SQLite ledger on Fly.io.",
     focus: "Verify that the browser preview, issued certificate, and collection entry show the same sigil for a sample pour.",
+  },
+  {
+    slug: "form-in-motion", name: "Form in Motion", discipline: "Digital art", phase: "Live",
+    introVideo: "/video/form-in-motion-intro.mp4",
+    summary: "A digital sculpture study in rotation, light, and negative space.",
+    snapshotAlt: "A folded, ribbon-like sculpture with green-lit edges and a hollow center.",
+    story: "A ribbon-like sculpture rotates as green light traces its folds and reveals the ridges inside. The shot fades to white and resolves into the Form in Motion title.",
   },
 ];
 
