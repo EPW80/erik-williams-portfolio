@@ -14,7 +14,7 @@ export default function ContentForgePage() {
       <Link className="text-link mono" href="/projects/contentforge/"><span aria-hidden="true">←</span> ContentForge project</Link>
       <header className="demo-heading">
         <p className="eyebrow mono">Publishing studio</p>
-        <h1>ContentForge</h1>
+        <h1 className="publishing-title">Content<wbr />Forge</h1>
         <p>Edit a story, publish it to the reader edition, then switch publications to see each edition’s own content.</p>
       </header>
       <PublishingDemo />
