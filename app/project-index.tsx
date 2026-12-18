@@ -37,11 +37,12 @@ export function ProjectIndex() {
                 <div className="project-row-actions">
                   {project.demo && <ProjectDemoLink href={project.demo} name={project.name} />}
                   {project.deployments?.map(({ url, label, prominent }) => prominent ? (
-                    <ProjectActionLink key={url} href={url} label={label}
-                      accessibleLabel={`${project.name} ${label.toLowerCase()}`} />
+                    <ProjectActionLink key={url} href={url} label={label} openInNewTab
+                      accessibleLabel={`${project.name} ${label.toLowerCase()} (opens in a new tab)`} />
                   ) : (
                     <a key={url} className="text-link project-deployment-link" href={url}
-                      aria-label={`${project.name} ${label.toLowerCase()}`}>
+                      target="_blank" rel="noopener"
+                      aria-label={`${project.name} ${label.toLowerCase()} (opens in a new tab)`}>
                       {label} <span aria-hidden="true">↗</span>
                     </a>
                   ))}
