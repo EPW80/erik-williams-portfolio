@@ -16,7 +16,9 @@ export function ProjectIndex() {
     <section id="projects" className="section project-index" aria-labelledby="projects-title">
       <div className="section-heading">
         <h2 id="projects-title">Project index</h2>
-        <p className="mono muted project-count" role="status">{visibleProjects.length} projects</p>
+        <p className="mono muted project-count" role="status">
+          {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
+        </p>
       </div>
       <div className="filters" role="group" aria-label="Filter projects">
         {filters.map((option) => (
