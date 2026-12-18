@@ -73,11 +73,11 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "cogni-vault", name: "Cogni-Vault", discipline: "Tools & infrastructure", phase: "Pre-release",
-    deployments: [{ url: "https://data-bank-staging.dev40.workers.dev/", label: "Staging API", prominent: true }],
+    demo: "/demos/cogni-vault/",
     summary: "A shared data and operations backend for House of Helix.",
     snapshotAlt: "A shared document archive with records passing through an approval gate.",
     story: "Also called Data Bank, Cogni-Vault gives authorized assistants a shared place to work with documents and operational records. Its approval flows keep sensitive actions under human control.",
-    focus: "Strengthen pull request checks and test data consistency when edits or related writes happen at the same time.",
+    focus: "Try reviewing a proposed change in the demo. Approve it to update the record, or reject it to keep the original. Check the activity log to see what changed.",
   },
   {
     slug: "pep-intel", name: "Pep Intel", discipline: "Web & editorial", phase: "Pre-release",
