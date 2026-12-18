@@ -15,7 +15,7 @@ type Project = {
   deployments?: readonly { url: string; label: string; prominent?: boolean }[];
   website?: {
     url: string;
-    label: "Visit live site" | "View storefront preview";
+    label: "Live site" | "View storefront preview";
   };
   summary: string;
   snapshotAlt: string;
@@ -47,7 +47,7 @@ export const projects: readonly Project[] = [
     slug: "contentforge", name: "ContentForge", discipline: "Web & editorial", phase: "Pre-release",
     repository: "https://github.com/EPW80/contentforge",
     demo: "/demos/contentforge/",
-    website: { url: "https://contentforge-henna.vercel.app/", label: "Visit live site" },
+    website: { url: "https://contentforge-henna.vercel.app/", label: "Live site" },
     summary: "A multi-tenant publishing platform with a shared CMS and a separate reader site for each publication.",
     snapshotAlt: "An editorial dashboard beside two publication layouts with distinct cover art.",
     story: "ContentForge uses Payload CMS, Next.js, and PostgreSQL. Editors manage posts and media within their own publication, while public pages refresh when relevant content changes. Integration tests exercise access boundaries between tenants.",
