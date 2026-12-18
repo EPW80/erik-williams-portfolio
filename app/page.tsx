@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { featuredProjects, projectHref, projectSnapshotSrc } from "../lib/projects";
+import { ProjectDemoLink } from "./project-action-link";
 import { ProjectIndex } from "./project-index";
 import { ProjectTiltLink } from "./project-tilt-link";
 import { ResumeLink } from "./resume-link";
@@ -36,8 +37,13 @@ export default function Home() {
           <a className="text-link mono" href="#projects">View all projects <span aria-hidden="true">↘</span></a>
         </div>
         <div className="feature-grid">
-          {featuredProjects.map(({ slug, name, summary, discipline }) => (
-            <ProjectTiltLink className="feature-card" href={projectHref(slug)} key={slug}>
+          {featuredProjects.map(({ slug, name, summary, discipline, demo }) => (
+            <ProjectTiltLink
+              key={slug}
+              className="feature-card"
+              href={projectHref(slug)}
+              action={demo && <ProjectDemoLink href={demo} name={name} />}
+            >
               <div className="feature-art">
                 <Image src={projectSnapshotSrc(slug)} alt="" width={1280} height={853} unoptimized />
               </div>

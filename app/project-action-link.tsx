@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+export function ProjectDemoLink({ href, name }: { href: string; name: string }) {
+  return <ProjectActionLink href={href} label="View Live Demo" accessibleLabel={`View Live Demo for ${name}`} />;
+}
+
 export function ProjectActionLink({ href, label, accessibleLabel }: {
   href: string;
   label: string;

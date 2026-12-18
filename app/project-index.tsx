@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { disciplines, projectHref, projects, projectSnapshotSrc } from "../lib/projects";
-import { ProjectActionLink } from "./project-action-link";
+import { ProjectActionLink, ProjectDemoLink } from "./project-action-link";
 import { ProjectTiltLink } from "./project-tilt-link";
 
 const filters = ["All", ...disciplines] as const;
@@ -35,10 +35,7 @@ export function ProjectIndex() {
               href={projectHref(project.slug)}
               action={(project.demo || project.deployments?.length) && (
                 <div className="project-row-actions">
-                  {project.demo && (
-                    <ProjectActionLink href={project.demo} label="View Live Demo"
-                      accessibleLabel={`View Live Demo for ${project.name}`} />
-                  )}
+                  {project.demo && <ProjectDemoLink href={project.demo} name={project.name} />}
                   {project.deployments?.map(({ url, label, prominent }) => prominent ? (
                     <ProjectActionLink key={url} href={url} label={label}
                       accessibleLabel={`${project.name} ${label.toLowerCase()}`} />

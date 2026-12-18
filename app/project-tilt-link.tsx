@@ -32,7 +32,7 @@ function resetPointer({ currentTarget }: PointerEvent<HTMLDivElement>) {
 
 export function ProjectTiltLink({ href, className, action, children }: {
   href: string;
-  className: string;
+  className: "feature-card" | "project-row";
   action?: ReactNode;
   children: ReactNode;
 }) {
@@ -40,7 +40,7 @@ export function ProjectTiltLink({ href, className, action, children }: {
 
   return (
     <div className="project-tilt-frame" onPointerEnter={trackPointer} onPointerMove={trackPointer} onPointerLeave={resetPointer} onPointerCancel={resetPointer}>
-      {action ? <div className="project-row-surface">{projectLink}{action}</div> : projectLink}
+      {action ? <div className={`${className}-surface`}>{projectLink}{action}</div> : projectLink}
     </div>
   );
 }
