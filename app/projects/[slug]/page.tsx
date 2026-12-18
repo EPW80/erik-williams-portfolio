@@ -34,6 +34,12 @@ export default async function ProjectPage({ params }: PageProps) {
         <p className="eyebrow mono"><span className="accent-dot" aria-hidden="true" /> {project.discipline}</p>
         <h1>{project.name}</h1>
         <p className="detail-summary">{project.summary}</p>
+        <section className="detail-stack" aria-labelledby="stack-title">
+          <h2 className="mono" id="stack-title">Tech stack</h2>
+          <ul role="list">
+            {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+          </ul>
+        </section>
       </div>
 
       <ProjectIllustration src={projectSnapshotSrc(project.slug)} alt={project.snapshotAlt} />
