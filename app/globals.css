@@ -139,7 +139,7 @@ a { color: inherit; text-decoration: none; }
 .project-row-surface { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: clamp(12px, 2vw, 20px); }
 .project-row-actions { display: grid; justify-items: start; gap: 4px; max-width: 13rem; }
 .project-deployment-link { align-items: center; min-height: 36px; font-size: 0.84rem; font-weight: 750; }
-.project-action-button { min-height: 44px; color: var(--ink); line-height: 1.35; white-space: nowrap; }
+.project-action-button { max-width: 100%; min-height: 44px; color: var(--ink); line-height: 1.35; }
 .project-action-button > svg { color: var(--accent); }
 
 @media (any-hover: hover) {
