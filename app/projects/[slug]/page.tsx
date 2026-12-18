@@ -54,10 +54,8 @@ export default async function ProjectPage({ params }: PageProps) {
               <div>
                 <dt className="mono">Website</dt>
                 <dd>
-                  <a className="text-link" href={project.website.url} target="_blank" rel="noopener"
-                    aria-label={`${project.website.label} (opens in a new tab)`}>
-                    {project.website.label} <span aria-hidden="true">↗</span>
-                  </a>
+                  <ProjectActionLink href={project.website.url} label={project.website.label} openInNewTab
+                    accessibleLabel={`${project.website.label} (opens in a new tab)`} />
                 </dd>
               </div>
             )}
