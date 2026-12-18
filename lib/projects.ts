@@ -98,10 +98,11 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "helix-verify", name: "Helix Verify", discipline: "Tools & infrastructure", phase: "Pre-release", paused: true, credit: "Originally created by Erik Williams",
+    demo: "/demos/helix-verify/",
     summary: "A WordPress plugin for looking up product batches and their certificates of analysis.",
     snapshotAlt: "A product batch label is linked to a certificate with a verification check.",
     story: "Helix Verify connects a public batch identifier to the corresponding verification record and certificate of analysis. The design includes a plan for retaining and expiring scan records.",
-    focus: "When work resumes, confirm the scan retention rules and verify the public lookup and expiry behavior with synthetic records.",
+    focus: "Try a sample batch in the demo to view its certificate of analysis. Compare a current certificate with an expired one, or enter an unknown number to see how the lookup handles it.",
   },
   {
     slug: "sugar-daddy", name: "Sugar Daddy", discipline: "Web & editorial", phase: "Live",
