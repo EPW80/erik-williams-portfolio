@@ -81,7 +81,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "pep-intel", name: "Pep Intel", discipline: "Web & editorial", phase: "Pre-release",
-    deployments: [{ url: "https://pep-intel.dev40.workers.dev/", label: "Live site" }],
+    deployments: [{ url: "https://pep-intel.dev40.workers.dev/", label: "Live site", prominent: true }],
     summary: "An editorial reference site with search, news filters, and a dedicated calculator page.",
     snapshotAlt: "An editorial reference page with search, filter tabs, and a calculator shortcut.",
     story: "Pep Intel provides the editorial interface and houses PepCalculator on a dedicated page. A planned publishing integration will bring structured source data into the site from Compound Reference.",
