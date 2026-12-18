@@ -53,7 +53,12 @@ export default async function ProjectPage({ params }: PageProps) {
             {project.website && (
               <div>
                 <dt className="mono">Website</dt>
-                <dd><a className="text-link" href={project.website.url}>{project.website.label} <span aria-hidden="true">↗</span></a></dd>
+                <dd>
+                  <a className="text-link" href={project.website.url} target="_blank" rel="noopener"
+                    aria-label={`${project.website.label} (opens in a new tab)`}>
+                    {project.website.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </dd>
               </div>
             )}
             {!!project.deployments?.length && (
@@ -62,8 +67,12 @@ export default async function ProjectPage({ params }: PageProps) {
                 {project.deployments.map(({ url, label, prominent }) => (
                   <dd key={url}>
                     {prominent
-                      ? <ProjectActionLink href={url} label={label} />
-                      : <a className="text-link" href={url}>{label} <span aria-hidden="true">↗</span></a>}
+                      ? <ProjectActionLink href={url} label={label} openInNewTab
+                          accessibleLabel={`${label} (opens in a new tab)`} />
+                      : <a className="text-link" href={url} target="_blank" rel="noopener"
+                          aria-label={`${label} (opens in a new tab)`}>
+                          {label} <span aria-hidden="true">↗</span>
+                        </a>}
                   </dd>
                 ))}
               </div>
