@@ -1,0 +1,79 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Portfolio: Install",
+      "type": "shell",
+      "command": "npm",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "args": [
+        "ci"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Portfolio: Dev server",
+      "type": "shell",
+      "command": "npm",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "args": [
+        "run",
+        "dev"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Portfolio: Lint",
+      "type": "shell",
+      "command": "npm",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "args": [
+        "run",
+        "lint"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Portfolio: Build",
+      "type": "shell",
+      "command": "npm",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "args": [
+        "run",
+        "build"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Portfolio: Check export",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "scripts/check-export.mjs"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Portfolio: Verify",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Portfolio: Lint",
+        "Portfolio: Build",
+        "Portfolio: Check export"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

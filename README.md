@@ -1,32 +1,34 @@
 # Erik Williams portfolio
 
-A static Next.js portfolio with 18 projects from Erik Williams’s Notion portfolio and public GitHub repositories. The Notion entries reflect the December 2, 2026 snapshot. Inca Trail is outside the portfolio scope.
+[Production](https://erikwilliams.dev/) · [GitHub](https://github.com/ErikWilliams-dev40/erik-williams-portfolio) · [Developer guide](docs/HANDOFF.md)
 
-## Run locally
+A static Next.js portfolio with eight project pages and six interactive demos. The first three projects in `lib/projects.ts` appear in Selected Work. The demos use sample data and run in the browser.
 
-Node.js 24 and npm 11 were used for verification. The minimum Node.js version declared in `package.json` is 20.9.
+## Start in VS Code
+
+Extract the archive and open the folder containing `package.json`. Use Node.js 24 and npm 11. The project pins Node 24.22.0 and npm 11.8.0. No API keys, database or Cloudflare login are needed for local work.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. If the port is occupied, run `npm run dev -- --port 3001` and open `http://localhost:3001`.
+Visit [localhost:3000](http://localhost:3000/). If that port is busy, use `npm run dev -- --port 3001`. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
 
-## Check and build
+## Verify before release
+
+Stop the dev server with Ctrl+C. Run the commands below in order, or use **Terminal → Run Build Task** in VS Code after installing dependencies.
 
 ```sh
 npm run lint
 npm run build
+node scripts/check-export.mjs
 ```
 
-The build includes TypeScript checks and writes the static site to `out/`. No environment variables or credentials are required. The source package includes the lockfile, project data, and artwork.
+The build type-checks the code and generates `out/`. The last command checks the exported routes, tech stacks, links, artwork and resume. It uses Node's standard library and makes no network requests.
 
-## Developer handoff
+## Continue development
 
-Pushes to `main` trigger a production build for the [Cloudflare portfolio](https://erik-williams-portfolio.dev40.workers.dev/).
+This archive is a source snapshot without Git history. For a change that will ship, clone the private repository with an authorized account and compare the current `main` with this snapshot. Copy only the changes you intend to publish. A push to `main` triggers the production Cloudflare build.
 
-- [Maintenance and deployment guide](docs/HANDOFF.md)
-- [Desktop homepage reference](docs/reference/home-desktop.jpg)
-- [Mobile homepage reference](docs/reference/home-mobile.jpg)
-- [Project detail reference](docs/reference/project-detail.jpg)
+See [the handoff](docs/HANDOFF.md) for the project map, release checklist, rollback steps and open decisions. [Verification notes](docs/QA.md) describe the checks on this package.

@@ -1,75 +1,71 @@
-# Developer handoff
+# Portfolio developer handoff
 
-## Project baseline
+Prepared December 18, 2026 for Erik P. Williams. Start with [setup and build instructions](../README.md).
 
-The portfolio uses the Next.js App Router, React, TypeScript, and plain CSS. It has a homepage, 18 individual project pages, and a custom 404 page. The homepage includes selected work, a project index with category filters, and an About section. The site can run on a static host. Project descriptions, status, credit, and focus are curated from Notion and public GitHub repositories.
+## Baseline
+
+- [Production](https://erikwilliams.dev/) runs on the `erik-williams-portfolio` Worker. GitHub Workers Builds publishes `main`.
+- The last verified production change was [d9ff814](https://github.com/ErikWilliams-dev40/erik-williams-portfolio/commit/d9ff814ce38117721de9b3f55486033632727aa3), the updated resume. The local source used for this archive is `96ed7250282a41cb6cb711ec3fcf89a2ac6c11e8`. Some changes were published with the GitHub web editor and have different commit IDs locally. Compare files against a fresh checkout before integrating changes. Avoid pushing the old local history over the remote branch.
+- The handoff adds documentation, VS Code tasks, an export check and an optional resume generator. These tools are local to this package. The application source and public assets are unchanged.
+- The production repository is private. The ZIP includes the public resume and its editable source, including contact information. It excludes the chat, Git history, dependencies, build output and credentials.
+
+## Working in a Git checkout
+
+```sh
+git clone https://github.com/ErikWilliams-dev40/erik-williams-portfolio.git
+cd erik-williams-portfolio
+git switch -c portfolio-update
+npm ci
+```
+
+Use an authorized GitHub account. For a change based on this ZIP, review the file differences before copying edits. Bring over `scripts/check-export.mjs` if you want to use it in the checkout. Check `git status` and review the staged diff before publishing.
 
 ## Source map
 
-| File | Responsibility |
+| Change | Where to work |
 | --- | --- |
-| `app/page.tsx` | Homepage, featured projects, and About copy |
-| `app/project-index.tsx` | Client-side category filter and matching project count |
-| `app/projects/[slug]/page.tsx` | Static project routes, metadata, credit, related links, and snapshot date |
-| `app/layout.tsx` | Shared navigation, footer, fonts, and robots metadata |
-| `app/globals.css` | Design tokens, layout, typography, and responsive styles |
-| `lib/projects.ts` | Project data, category names, featured entries, and URL generation |
-| `public/art/` | Generated hero artwork and the featured-project image strip |
-| `next.config.ts` | Static export with trailing-slash routes |
-| `cloudflare.config.ts` | Production Worker name, public URL, and static routing behavior |
+| Content, order and tags | `lib/projects.ts` is the source for the roster, category, summary, nonempty stack, lifecycle, reporting, credit, links and related slugs. The first three entries are featured. |
+| Homepage and filters | `app/page.tsx` and `app/project-index.tsx`. The index count is computed from the visible records. Categories currently contain 2 web, 3 commerce and 3 tools projects. |
+| Cards and outbound links | `app/project-tilt-link.tsx`, `app/project-action-link.tsx` and `app/globals.css`. Keep the card and action as separate links. Project actions open with `target="_blank"` and `rel="noopener"`. |
+| Details | `app/projects/[slug]/page.tsx` generates static routes. The stack sits between the summary and concept illustration. The technology labels describe the underlying project. |
+| Images | `public/art/hero.webp` and `public/art/snapshots/{slug}-{cover,thumb}.webp`. Set `snapshotAlt`. Some retained assets and older layout references in `docs/reference/` predate the current roster. |
+| Lightbox | `app/project-illustration.tsx` handles open, close and focus. `app/zoomable-illustration.tsx` handles gestures, hint and reset. |
+| Navigation and contact | `app/layout.tsx` renders the site shell, fonts and metadata. `app/page.tsx` also contains contact links. `app/resume-link.tsx` supplies the shared download. |
+| Demos | `app/demos/<slug>/` contains the six demo interfaces. Shared styles are in `app/demos/demos.css`. Geometry, pricing and KPI data are in `lib/demos/`. |
+| Hosting | `next.config.ts` enables static export and trailing slashes. `cloudflare.config.ts` configures the Worker, trailing slash handling and the 404 page. |
 
-## Update projects
+## Project and demo acceptance checks
 
-1. Edit the record in `lib/projects.ts`. Every project has a unique `slug`, one `discipline`, a `phase`, a short `summary`, a longer `story`, and a current `focus`.
-2. Use `paused` for a paused Notion reporting status. The `phase` field represents the separate lifecycle value. Keep explicit collaborator and original-creator credit in `credit` where the project record supplies it.
-3. Use project slugs in `related`. If a slug changes, update `related`, `featuredProjects`, and any incoming links that use the old URL. Preserve established slugs when possible.
-4. Update the displayed snapshot date in `app/projects/[slug]/page.tsx` and the source date in the README when refreshing the dataset. Rebuild to regenerate the affected pages.
-
-The active roster contains six Web & editorial projects, four Commerce projects, and five Tools & infrastructure projects. The homepage and detail pages share this one dataset. The category filter stays in component state and resets to All on a fresh page load.
-
-## Design reference
-
-| Element | Implementation |
+| Project | Expected behavior |
 | --- | --- |
-| Typography | Manrope Variable for headings and body. IBM Plex Mono for navigation labels, categories, and metadata. Both fonts are self-hosted through Fontsource. |
-| Surfaces | Canvas `#141813`, panels `#1b2019`, dividers `#343c30`. |
-| Text and accent | Primary text `#eff0e7`, secondary text `#b4b9ac`, accent `#d3f481`. |
-| Layout | Content width capped at 1320 px, with fluid gutters. At 720 px and below, the hero and featured cards stack. At 460 px and below, project rows drop the separate category column. |
-| Interaction | Category buttons expose selection with `aria-pressed` and announce the count. Links and buttons have visible keyboard focus. Reduced-motion preferences disable smooth scrolling and transitions. |
+| [CutQuote](https://erikwilliams.dev/projects/cutquote/) · featured | [Quote demo](https://erikwilliams.dev/demos/cutquote/). Change a sample drawing, material and quantity. Inspect the quote. Local ASCII DXF parsing runs in the browser. Samples are in `public/demos/cutquote-samples/`. |
+| [Cogni-Vault](https://erikwilliams.dev/projects/cogni-vault/) · featured | [Review demo](https://erikwilliams.dev/demos/cogni-vault/). Search sample records, approve or reject an edit and inspect the log. Reset restores sample state. |
+| [PartFlow](https://erikwilliams.dev/projects/partflow/) · featured | [Dashboard](https://erikwilliams.dev/demos/partflow/). Switch supplier and metric. The synthetic input is `lib/demos/partflow-snapshot.json`. |
+| [ContentForge](https://erikwilliams.dev/projects/contentforge/) | [Publishing demo](https://erikwilliams.dev/demos/contentforge/). Publish in one sample publication, switch to the second, then reload to reset. The additional [live site](https://contentforge-henna.vercel.app/) is on the detail page only. |
+| [Advanced Sequence Website](https://erikwilliams.dev/projects/advanced-sequence/) | [Storefront demo](https://erikwilliams.dev/demos/advanced-sequence/). Browse sample products and try simulated checkout. No payment or order should be sent. |
+| [Helix Verify](https://erikwilliams.dev/projects/helix-verify/) | [Lookup demo](https://erikwilliams.dev/demos/helix-verify/). Check fictional ink batches HV-2401 and HV-1903, view their certificates, then try an unknown ID. |
+| [Pep Intel](https://erikwilliams.dev/projects/pep-intel/) | [Live site](https://pep-intel.dev40.workers.dev/). Confirm the editorial site opens. |
+| [Molten Pour](https://erikwilliams.dev/projects/molten-pour/) | [Live site](https://moltenpour.fly.dev/). Confirm the WebGL experience loads. No purchase is required for the link check. |
 
-The image strip `public/art/projects.webp` contains equal-width panels for Helix Verify, House of Helix, and Mobius Godmode, in that order. The feature data selects the crop with `left`, `center`, or `right`. The artwork is decorative. Review it in the page layout if you swap panels or assets.
+Use `demo` for an internal demo, `deployments` with `prominent: true` for Live site buttons on both index and detail, and `website` for an extra detail-only link. The featured grid currently renders demo actions only. When changing slugs, check demo return links, artwork, incoming PDF links and the expected route lists in the smoke check. Keep preview APIs and gated staging links out of public buttons.
 
-The accompanying screenshots are rendered from the app. See the [desktop homepage](reference/home-desktop.jpg), [mobile homepage](reference/home-mobile.jpg), and [project detail](reference/project-detail.jpg).
+## Resume updates
 
-## Build and serve
+Both download buttons use [the same public PDF](https://erikwilliams.dev/Erik_Williams_Resume.pdf). Keep the filename and capitalization. The one-page ATS version includes Spanish and retains Smoke Show Labs as plain text. The seven link targets cover email, GitHub, LinkedIn, the portfolio, Cogni-Vault, Helix Verify and Advanced Sequence.
 
-Start with the [README](../README.md). After `npm run build`, serve `out/` with any HTTP static file server. For example, with Python 3 available, run this from the project directory and open `http://localhost:8080`.
+To edit the resume from source, use the optional Windows script `tools/build_resume.py` with Python 3, ReportLab and the local Arial fonts. Run `python tools/build_resume.py` from this folder. It writes an ignored `resume-preview.pdf`. Review text, page count, hyperlinks and layout before copying the approved file to `public/Erik_Williams_Resume.pdf`. This is separate from the Next.js build. Replace the public file directly if a new approved PDF is supplied.
 
-```sh
-python -m http.server 8080 --bind 127.0.0.1 --directory out
-```
+## Release and rollback
 
-For deployment, publish the entire `out/` directory at the domain root. Serve each directory’s `index.html` at its trailing-slash route, keep `_next/` and `art/` intact, and configure the host to serve `404.html` with HTTP status 404 for a missing route. Project links disable prefetch to avoid missing segment requests on the tested static server. Test direct loads and link navigation on the chosen host.
+1. Run the [local checks](../README.md) and the manual tests in [QA](QA.md). Verify the production target before merging or pushing to `main`.
+2. Watch the GitHub check **Workers Builds: erik-williams-portfolio** for the new commit. The app exports to `out/`. No runtime database or application API keys are needed. Keep deployment credentials outside this folder.
+3. On the live domain, confirm the changed pages against the intended commit and repeat the affected interactions. For PDF changes compare the bytes of both downloads to the approved file.
+4. If a release fails, inspect the failed build logs and check what is live. For a bad production release revert the offending commit on top of current main, review the revert, and publish through the same pipeline. Confirm the new build and recheck the failed scenario. Preserve shared history.
 
-The draft sets `noindex` and `nofollow` in `app/layout.tsx`. Use host authentication for private review. Revisit indexing and check project names, copy, and collaborator credit before publishing.
+When interacting with Cloudflare, use the cf CLI unless the project has a Wrangler configuration file. This snapshot includes `cloudflare.config.ts` and no Wrangler config. The previous handoff recorded a separate account migration blocked by account access. Its completion is unverified. The active production workflow above needs no migration for routine releases.
 
-## Cloudflare Workers Builds
+## Open decisions
 
-Use the `erik-williams-portfolio` Worker and the production branch `main`. The build runs from the repository root. Builds installs dependencies from `package-lock.json` using the Node.js and npm versions specified in `.node-version` and `package.json`.
-
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run lint && npm run build` |
-| Deploy command | `npx --yes cf@1.0.0-rc.7 deploy ./out` |
-| Preview builds | Disabled |
-
-Workers Builds uses its own build token for the deployment. The site has no build-time secrets. Check the Worker's build history for the pushed commit and confirm the deployment on the [live portfolio](https://erik-williams-portfolio.dev40.workers.dev/).
-
-## Verification checklist
-
-- Run `npm ci`, `npm run lint`, and `npm run build` from a clean checkout.
-- Confirm the index shows 18 projects on All and excludes Inca Trail. Test every category with the keyboard and verify the selected state and matching count.
-- Open every project URL directly from the static build. Check that page titles match the index and the lifecycle appears on each route.
-- Follow the related link from PepCalculator to Pep Intel and return to the index. Check original creator credit on Helix Verify and House of Helix.
-- Check the homepage and project detail at phone, tablet, and desktop widths. Confirm artwork loads, focus is visible, and the pages stay within the viewport.
-- Request an unknown URL on the target host and confirm the custom 404 and its link back to the index.
+- Search visibility is intentionally configured as `noindex, nofollow` in `app/layout.tsx` in this snapshot. Confirm the owner's preference before changing it. These directives do not restrict visitor access.
+- The demo pages illustrate the projects with sample data. No private company backends or separate product repositories are included.
+- The public portfolio data is edited in source. No Notion sync or external database runs during builds.
