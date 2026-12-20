@@ -6,8 +6,6 @@
 .verify button.button-primary { justify-content: center; gap: 10px; font-size: 0.9rem; }
 .hv-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .hv-line, .hv-data > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
-.hv-reset { background: transparent; color: var(--accent); padding: 0 4px; }
-.hv-reset:hover { text-decoration: underline; }
 .verify form { margin: 22px 0 28px; }
 .hv-entry { display: flex; flex-wrap: wrap; gap: 8px; }
 .hv-entry input { flex: 1 0 135px; font: 1rem "IBM Plex Mono", monospace; }

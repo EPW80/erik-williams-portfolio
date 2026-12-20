@@ -12,6 +12,10 @@
   border-top: 1px solid var(--stroke);
 }
 .publishing-toolbar .demo-control { width: min(100%, 330px); }
+.publishing-toolbar .demo-reset-bar { margin: 0; }
+@media (max-width: 740px) {
+  .publishing-toolbar .demo-reset-bar { flex-basis: 100%; }
+}
 .publishing-spread {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);

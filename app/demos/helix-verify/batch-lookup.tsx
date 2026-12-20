@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ResetDemo } from "../reset-demo";
 
 const batches = [
   { id: "HV-2401", name: "Cobalt blue", color: "#345fd4", report: "DEMO-701", tested: "2026-03-12", expires: "2029-03-12", density: "1.08", solids: "32.4", viscosity: "88" },
@@ -86,7 +87,7 @@ export function BatchLookup() {
       <section className="demo-panel">
         <div className="hv-line">
           <h2>Batch lookup</h2>
-          <button className="hv-reset" onClick={clear}>Reset</button>
+          <ResetDemo onReset={clear} />
         </div>
         <form onSubmit={(event) => { event.preventDefault(); verify(input); }}>
           <label htmlFor="hv-id">Batch number</label>
