@@ -5,7 +5,7 @@ Read `README.md` and `docs/HANDOFF.md` before editing. The production site is ht
 - Keep the static export compatible with Next.js App Router. Project content lives in `lib/projects.ts`. The first three entries are featured.
 - Keep demo data fictional. Use the shared action and resume components for links.
 - For changes to content or layout, check the relevant routes on a narrow screen and at desktop width.
-- Run `npm run lint`, `npm run build` and `node scripts/check-export.mjs` after installing dependencies in this package. The export check reads the roster from `lib/projects.ts`; if the featured or demo count changes by request, update its pinned block.
+- Run `npm run lint`, `npm test`, `npm run build` and `node scripts/check-export.mjs` after installing dependencies in this package. The export check reads the roster from `lib/projects.ts`; if the featured or demo count changes by request, update its pinned block.
 - When interacting with Cloudflare, use the cf CLI unless the project has a Wrangler configuration file.
 - GitHub main deploys to production. This package contains no Git history or deployment credentials.
 

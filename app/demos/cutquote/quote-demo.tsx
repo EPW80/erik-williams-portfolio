@@ -3,6 +3,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { analyzeDxf, type DxfGeometry } from "../../../lib/demos/cutquote-geometry";
 import { materials, priceQuote, type Material } from "../../../lib/demos/cutquote-pricing";
+import { checkDxfFile, checkDxfText } from "../../../lib/demos/cutquote-upload";
 
 type Sample = { name: string; url: string; geometry: DxfGeometry };
 type Drawing = { name: string; geometry: DxfGeometry };
@@ -11,7 +12,6 @@ type LocalFile = { state: "reading" } | { state: "error"; message: string } | { 
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const maxQuantity = 10_000;
-const maxFileSize = 2 * 1024 * 1024;
 
 export function QuoteDemo({ drawings }: { drawings: Sample[] }) {
   const [sample, setSample] = useState(0);
@@ -39,16 +39,16 @@ export function QuoteDemo({ drawings }: { drawings: Sample[] }) {
     if (!file) return;
     event.target.value = "";
     const current = ++selection.current;
-    if (!/\.dxf$/i.test(file.name) || file.size === 0 || file.size > maxFileSize) {
-      setLocalFile({ state: "error", message: "Choose an ASCII DXF file between 1 byte and 2 MB." });
+    const fileError = checkDxfFile(file.name, file.size);
+    if (fileError) {
+      setLocalFile({ state: "error", message: fileError });
       return;
     }
     setLocalFile({ state: "reading" });
     try {
       const source = await file.text();
-      if (source.includes("\0") || !/^\s*0\s*\r?\n\s*SECTION\s*$/im.test(source) || !/^\s*0\s*\r?\n\s*EOF\s*$/im.test(source)) {
-        throw new Error("Export the drawing as an ASCII DXF file.");
-      }
+      const textError = checkDxfText(source);
+      if (textError) throw new Error(textError);
       const geometry = analyzeDxf(source);
       if (current === selection.current) setLocalFile({ state: "ready", drawing: { name: file.name, geometry } });
     } catch (error) {

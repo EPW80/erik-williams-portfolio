@@ -1,12 +1,23 @@
 # Verification guide
 
-Run `npm ci`, `npm run lint`, `npm run build` and `node scripts/check-export.mjs` from the extracted project root. See [the release guide](HANDOFF.md) for expected demo behavior.
+Run `npm ci`, `npm run lint`, `npm test`, `npm run build` and `node scripts/check-export.mjs` from the extracted project root. See [the release guide](HANDOFF.md) for expected demo behavior.
 
 ## Automated coverage
 
 The export check reads built HTML and assets on disk. It compares the expected project order and featured list, generated demo routes, project and demo links, tech stack sections, thumbnail and cover references, action targets and new-tab attributes, resume bytes and custom 404 markup. It does not contact third-party sites, simulate gestures or check PDF annotations.
 
 The export check reads the roster from `lib/projects.ts`, so adding, removing or reordering projects needs no edit to it. It also fails if a `related` slug is missing from the roster, if a page lacks the `noindex, nofollow` robots tag, or if `out/art/` holds artwork for anything other than current roster slugs. A short pinned block fails on purpose when the featured count (3) or demo count (6) changes, or when a featured project has no demo; update the pin only when the change is intended.
+
+`npm test` runs `tests/*.test.ts` with Node's built-in test runner and no extra dependencies:
+
+| File | Covers |
+| --- | --- |
+| `pricing.test.ts` | CutQuote volume discounts at 10, 50 and 100 parts, the $2.50 unit floor, the $25 setup fee and the total formula. |
+| `geometry.test.ts` | Stable results for the three sample DXFs. Rejection of empty drawings, non-millimeter units, block references, unsupported paths and oversize drawings. Upload checks for file name, size, binary content and missing `SECTION`/`EOF`. |
+| `partflow-data.test.ts` | Unique supplier IDs, at least six ascending months per supplier, rates between 0 and 1, and nulls only in monthly `defect_ppm`. |
+| `vault-state.test.ts` | Cogni-Vault review status: pending by default, approve, reject, undo, newest-first history and pending count. |
+
+The tests import the same modules as the demos (`lib/demos/`), so a logic change that breaks a demo fails here. They do not render components; check interactions by hand using the table below.
 
 ## Package test record · December 18, 2026
 
