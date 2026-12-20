@@ -4,7 +4,9 @@ Run `npm ci`, `npm run lint`, `npm run build` and `node scripts/check-export.mjs
 
 ## Automated coverage
 
-The export check reads built HTML and assets on disk. It compares the expected project order and featured list, generated demo routes, project and demo links, tech stack sections, thumbnail and cover references, action targets and new-tab attributes, resume bytes and custom 404 markup. It does not contact third-party sites, simulate gestures or check PDF annotations. Review the expected route lists when changing the portfolio.
+The export check reads built HTML and assets on disk. It compares the expected project order and featured list, generated demo routes, project and demo links, tech stack sections, thumbnail and cover references, action targets and new-tab attributes, resume bytes and custom 404 markup. It does not contact third-party sites, simulate gestures or check PDF annotations.
+
+The export check reads the roster from `lib/projects.ts`, so adding, removing or reordering projects needs no edit to it. It also fails if a `related` slug is missing from the roster, if a page lacks the `noindex, nofollow` robots tag, or if `out/art/` holds artwork for anything other than current roster slugs. A short pinned block fails on purpose when the featured count (3) or demo count (6) changes, or when a featured project has no demo; update the pin only when the change is intended.
 
 ## Package test record · December 18, 2026
 
