@@ -24,7 +24,7 @@ Use an authorized GitHub account. For a change based on this ZIP, review the fil
 
 | Change | Where to work |
 | --- | --- |
-| Content, order and tags | `lib/projects.ts` is the source for the roster, category, summary, nonempty stack, lifecycle, reporting, credit, links and related slugs. The first three entries are featured. |
+| Content, order and tags | `lib/projects.ts` is the source for the roster, category, summary, nonempty stack, lifecycle, reporting, credit, links and related slugs. Related slugs must name current roster entries; the detail page silently drops any that don't. The first three entries are featured. |
 | Homepage and filters | `app/page.tsx` and `app/project-index.tsx`. The index count is computed from the visible records. Categories currently contain 2 web, 3 commerce and 3 tools projects. |
 | Cards and outbound links | `app/project-tilt-link.tsx`, `app/project-action-link.tsx` and `app/globals.css`. Keep the card and action as separate links. Project actions open with `target="_blank"` and `rel="noopener"`. |
 | Details | `app/projects/[slug]/page.tsx` generates static routes. The stack sits between the summary and concept illustration. The technology labels describe the underlying project. |
