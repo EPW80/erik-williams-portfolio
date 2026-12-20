@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { featuredProjects, projectHref, projectSnapshotSrc } from "../lib/projects";
+import { PortfolioIntro } from "./portfolio-intro";
 import { ProjectDemoLink } from "./project-action-link";
 import { ProjectIndex } from "./project-index";
 import { ProjectTiltLink } from "./project-tilt-link";
@@ -26,8 +27,9 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="hero-art" aria-hidden="true">
+        <div className="hero-art">
           <Image src="/art/hero.webp" alt="" fill unoptimized preload sizes="(max-width: 720px) 100vw, 50vw" />
+          <PortfolioIntro />
         </div>
       </section>
 

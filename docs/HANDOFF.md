@@ -28,6 +28,7 @@ Use an authorized GitHub account. For a change based on this ZIP, review the fil
 | Homepage and filters | `app/page.tsx` and `app/project-index.tsx`. The index count is computed from the visible records. Categories currently contain 2 web, 3 commerce and 3 tools projects. |
 | Cards and outbound links | `app/project-tilt-link.tsx`, `app/project-action-link.tsx` and `app/globals.css`. Keep the card and action as separate links. Project actions open with `target="_blank"` and `rel="noopener"`. |
 | Details | `app/projects/[slug]/page.tsx` generates static routes. The stack sits between the summary and concept illustration. The technology labels describe the underlying project. |
+| Homepage intro | `app/portfolio-intro.tsx` plays `public/videos/sculpture-spin-wave-zoom-white.mp4` once per tab on a direct homepage visit. Reduced motion and section links bypass autoplay. The hero artwork includes a manual playback button. |
 | Images | `public/art/hero.webp` and `public/art/snapshots/{slug}-{cover,thumb}.webp`. Set `snapshotAlt`. Some retained assets and older layout references in `docs/reference/` predate the current roster. |
 | Lightbox | `app/project-illustration.tsx` handles open, close and focus. `app/zoomable-illustration.tsx` handles gestures, hint and reset. |
 | Navigation and contact | `app/layout.tsx` renders the site shell, fonts and metadata. `app/page.tsx` also contains contact links. `app/resume-link.tsx` supplies the shared download. |

@@ -57,8 +57,13 @@ for (const slug of demos) {
   const page = checkPage("demos/" + slug + "/index.html", []);
   assert.ok(anchors(page).some(tag => href(tag) === projectPath(slug)), slug + " return link");
 }
+const intro = "videos/sculpture-spin-wave-zoom-white.mp4";
+assert.ok(home.includes('src="/' + intro + '"'), "Homepage intro");
+const video = readFileSync(join(root, intro));
+assert.equal(video.subarray(4, 8).toString(), "ftyp");
+assert.ok(video.equals(readFileSync(new URL("../public/" + intro, import.meta.url))), "Exported intro differs from source");
 const pdf = readFileSync(join(root, resume));
 assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
 assert.ok(pdf.equals(readFileSync(new URL("../public/" + resume, import.meta.url))), "Exported resume differs from public PDF");
 assert.match(read("404.html"), /Page not found/);
-console.log("PASS | 8 projects | 3 featured | 6 demos | 20 project actions | resume | artwork | 404");
+console.log("PASS | 8 projects | 3 featured | 6 demos | 20 project actions | resume | intro | artwork | 404");
