@@ -74,7 +74,7 @@ export const projects: readonly Project[] = [
     snapshotAlt: "A desktop storefront and mobile checkout beside a release checklist.",
     story: "Advanced Sequence pairs work on the storefront experience with a staging process for evaluating theme changes. Product pages, mobile navigation, and checkout are checked together against the same release candidate.",
     focus: "Explore the storefront demo with sample products. Filter the catalog, compare product details, and try a simulated checkout on mobile.",
-    related: ["affiliate-storefront-generator"],
+    related: ["molten-pour"],
   },
   {
     slug: "helix-verify", name: "Helix Verify", discipline: "Tools & infrastructure", phase: "Pre-release", paused: true, credit: "Originally created by Erik Williams",
@@ -93,7 +93,6 @@ export const projects: readonly Project[] = [
     snapshotAlt: "An editorial reference page with search, filter tabs, and a calculator shortcut.",
     story: "Pep Intel provides the editorial interface and houses PepCalculator on a dedicated page. A planned publishing integration will bring structured source data into the site from Compound Reference.",
     focus: "Measure mobile homepage performance and compare the first integrated publishing build against its source dataset.",
-    related: ["compound-reference", "pep-calculator"],
   },
   {
     slug: "molten-pour", name: "Molten Pour", discipline: "Commerce", phase: "Live",
