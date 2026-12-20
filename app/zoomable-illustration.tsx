@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "react";
 
 type Point = { x: number; y: number };
 type TimedPoint = { point: Point; time: number };
@@ -11,6 +11,11 @@ const tapDuration = 240;
 const tapMovement = 10;
 const doubleTapDelay = 320;
 const doubleTapDistance = 32;
+// Wheel deltas arrive in pixels from most devices; trackpad pinch arrives as small ctrl+wheel deltas.
+const wheelSensitivity = 0.002;
+const pinchSensitivity = 0.01;
+const keyZoomStep = 1.25;
+const keyPanStep = 0.1; // share of the viewport per arrow key press
 
 function imageTransform({ x, y, scale }: typeof initialView) {
   return `translate(${x}px, ${y}px) scale(${scale})`;
@@ -54,6 +59,7 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
   const lastTap = useRef<TimedPoint | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const resetAnimation = useRef<Animation | null>(null);
   const [view, setView] = useState(initialView);
   const isZoomed = view.scale > 1;
@@ -75,9 +81,7 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
     closeRef.current?.focus({ preventScroll: true });
   }
 
-  function startPointer(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "touch") return;
-
+  function takeOverAnimation() {
     const animation = resetAnimation.current;
     const image = imageRef.current;
     if (animation?.playState === "running" && image) {
@@ -86,6 +90,58 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
       setView({ scale: transform.a, x: transform.e, y: transform.f });
       animation.cancel();
     }
+  }
+
+  // Zooms by a factor around a screen point (default: the viewport center), or pans when factor is 1.
+  function zoomBy(factor: number, at?: Point, pan: Point = { x: 0, y: 0 }) {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    takeOverAnimation();
+    const bounds = viewport.getBoundingClientRect();
+    const point = at ?? { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
+    setView((current) => zoomAround(current, bounds, current.scale * factor, point, { x: point.x + pan.x, y: point.y + pan.y }));
+  }
+
+  const handleWheel = useEffectEvent((event: WheelEvent) => {
+    // Non-passive so trackpad pinch zooms the image instead of the page.
+    event.preventDefault();
+    const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? 400 : 1;
+    const sensitivity = event.ctrlKey ? pinchSensitivity : wheelSensitivity;
+    zoomBy(Math.exp(-event.deltaY * unit * sensitivity), { x: event.clientX, y: event.clientY });
+  });
+
+  const handleKey = useEffectEvent((event: KeyboardEvent) => {
+    // Leave browser shortcuts (Ctrl/Cmd + and -) and Escape, which closes the dialog, alone.
+    if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+    const viewport = viewportRef.current;
+    const step = viewport ? keyPanStep * viewport.clientWidth : 0;
+    const pans: Record<string, Point> = { ArrowLeft: { x: step, y: 0 }, ArrowRight: { x: -step, y: 0 }, ArrowUp: { x: 0, y: step }, ArrowDown: { x: 0, y: -step } };
+    if (event.key === "+" || event.key === "=") zoomBy(keyZoomStep);
+    else if (event.key === "-" || event.key === "_") zoomBy(1 / keyZoomStep);
+    else if (event.key === "0" && isZoomed) resetZoom();
+    else if (event.key in pans && isZoomed) zoomBy(1, undefined, pans[event.key]);
+    else return;
+    event.preventDefault();
+  });
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const dialog = viewport?.closest("dialog");
+    if (!viewport || !dialog) return;
+    const onWheel = (event: WheelEvent) => handleWheel(event);
+    const onKey = (event: KeyboardEvent) => handleKey(event);
+    viewport.addEventListener("wheel", onWheel, { passive: false });
+    dialog.addEventListener("keydown", onKey);
+    return () => {
+      viewport.removeEventListener("wheel", onWheel);
+      dialog.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  function startPointer(event: PointerEvent<HTMLDivElement>) {
+    // Touch pinches and pans; a mouse or pen drags to pan and double-clicks to zoom.
+    if (event.pointerType !== "touch" && event.button !== 0) return;
+    takeOverAnimation();
 
     const point = { x: event.clientX, y: event.clientY };
     if (pointers.current.size === 0) {
@@ -149,12 +205,17 @@ export function ZoomableIllustration({ src, alt }: { src: string; alt: string })
   return (
     <>
       <form className="snapshot-lightbox-controls" data-zoomed={isZoomed} method="dialog">
-        <p className="snapshot-lightbox-hint">Pinch or double-tap to zoom</p>
+        <p className="snapshot-lightbox-hint">
+          <span className="snapshot-lightbox-hint-touch">Pinch or double-tap to zoom</span>
+          <span className="snapshot-lightbox-hint-pointer">Scroll, double-click or press + or − to zoom</span>
+        </p>
         <button className="snapshot-lightbox-reset" type="button" disabled={!isZoomed} onClick={resetZoom}>Reset Zoom</button>
         <button className="snapshot-lightbox-close" type="submit" ref={closeRef}>Close</button>
       </form>
       <div
         className="snapshot-lightbox-viewport"
+        ref={viewportRef}
+        data-zoomed={isZoomed}
         onPointerDown={startPointer}
         onPointerMove={movePointer}
         onPointerUp={endPointer}
