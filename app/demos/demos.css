@@ -117,6 +117,36 @@
 .demo-table thead th { color: var(--dim); }
 .demo-source { margin-top: 16px; }
 
+/* Note and reset above a demo workspace, as in Cogni-Vault. */
+.demo-reset-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-bottom: 8px;
+  color: var(--dim);
+}
+/* Scoped under .demo to outrank each demo's own `button` rules. */
+.demo .demo-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.demo .demo-reset span { color: var(--accent); font-size: 1.15rem; }
+.demo .demo-reset:hover { color: var(--accent); }
+
 @media (max-width: 740px) {
   .demo-workspace { grid-template-columns: minmax(0, 1fr); }
+  .demo-reset-bar { gap: 0 8px; }
+  .demo-reset-bar .demo-small { font-size: 0.8rem; }
 }

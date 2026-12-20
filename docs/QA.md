@@ -33,7 +33,7 @@ npm reported a deprecation warning for ESLint 9.39.5. Evaluate an upgrade alongs
 | Layout | Inspect 320 px, 390 px and desktop. The tech stack labels wrap without clipping. No page scrolls sideways. The ContentForge heading fits. Check the resume controls and the contact links. |
 | Interaction | Test keyboard focus, hover and reduced motion. All 20 demo or live-site buttons should open separate tabs and leave the source page intact. Check destinations against the handoff table. |
 | Illustrations | Open a full-size image. On a touch device test pinch, double-tap and the "Pinch or double-tap" hint. With a mouse or trackpad test wheel and pinch zoom around the cursor, double-click, drag to pan, `+`/`-`, arrow keys, `0` and the "Scroll, double-click" hint. Then test Reset Zoom, close button, outside tap, Escape and focus restoration. |
-| Demos | Follow the six sample workflows in the developer guide. No production input or credentials are needed. |
+| Demos | Follow the six sample workflows in the developer guide. No production input or credentials are needed. In each demo except PartFlow, change something, press Reset demo and confirm the starting state returns. |
 | Resume | Test both homepage downloads and the header from a detail route. Open the PDF, check layout, then inspect all seven embedded destinations. Verify the email address without sending a message. |
 | Hosting | Refresh a project deep link and check the slash redirect. A missing route should return HTTP 404 with the custom page and a working return link. |
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { recordReview, reviewStatus, type ReviewAction, type ReviewEvent } from "../../../lib/demos/vault-state";
+import { ResetDemo } from "../reset-demo";
 
 const records = [
   {
@@ -57,11 +58,9 @@ export function Vault() {
 
   return (
     <>
-      <div className="vault-bar">
+      <div className="demo-reset-bar">
         <span className="demo-small">Sample data · Changes stay in this tab</span>
-        <button onClick={() => { open(records[0].id); setHistory([]); }}>
-          <span aria-hidden="true">↺</span> Reset demo
-        </button>
+        <ResetDemo onReset={() => { open(records[0].id); setHistory([]); }} />
       </div>
       <div className="vault-workspace">
         <section className="vault-library" aria-label="Document archive">

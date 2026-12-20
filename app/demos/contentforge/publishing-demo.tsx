@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ResetDemo } from "../reset-demo";
 
 type Story = { title: string; summary: string; body: string };
 type Edition = { draft: Story; published: Story };
@@ -76,7 +77,14 @@ export function PublishingDemo() {
             {Object.entries(publications).map(([key, { name }]) => <option value={key} key={key}>{name}</option>)}
           </select>
         </div>
-        <p className="demo-small muted">Sample publications. Edits reset when you reload.</p>
+        <div className="demo-reset-bar">
+          <span className="demo-small">Sample stories · Edits stay in this tab</span>
+          <ResetDemo onReset={() => {
+            setSelected("workshop");
+            setEditions(initialEditions);
+            setNotice("");
+          }} />
+        </div>
       </div>
 
       <div className="publishing-spread">

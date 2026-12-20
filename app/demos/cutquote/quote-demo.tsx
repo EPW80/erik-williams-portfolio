@@ -4,6 +4,7 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { analyzeDxf, type DxfGeometry } from "../../../lib/demos/cutquote-geometry";
 import { materials, priceQuote, type Material } from "../../../lib/demos/cutquote-pricing";
 import { checkDxfFile, checkDxfText } from "../../../lib/demos/cutquote-upload";
+import { ResetDemo } from "../reset-demo";
 
 type Sample = { name: string; url: string; geometry: DxfGeometry };
 type Drawing = { name: string; geometry: DxfGeometry };
@@ -34,6 +35,15 @@ export function QuoteDemo({ drawings }: { drawings: Sample[] }) {
     if (fileInput.current) fileInput.current.value = "";
   }
 
+  function reset() {
+    selection.current++; // drops a file that is still being read
+    setSample(0);
+    setLocalFile(undefined);
+    setMaterial("steel");
+    setQuantity("1");
+    if (fileInput.current) fileInput.current.value = "";
+  }
+
   async function openDxf(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -60,6 +70,11 @@ export function QuoteDemo({ drawings }: { drawings: Sample[] }) {
   }
 
   return (
+    <>
+    <div className="demo-reset-bar">
+      <span className="demo-small">Sample drawings · Nothing is uploaded</span>
+      <ResetDemo onReset={reset} />
+    </div>
     <div className="demo-workspace">
       <section className="demo-panel" aria-labelledby="quote-inputs">
         <h2 id="quote-inputs">Job details</h2>
@@ -120,5 +135,6 @@ export function QuoteDemo({ drawings }: { drawings: Sample[] }) {
         )}
       </section>
     </div>
+    </>
   );
 }

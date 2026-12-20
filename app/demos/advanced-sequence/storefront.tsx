@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ResetDemo } from "../reset-demo";
 
 const products = [
   { id: "01", name: "Field journal", group: "Paper", price: 18, color: "#244cc7",
@@ -118,10 +119,23 @@ export function Storefront() {
   }
 
   const close = () => modal.current?.close();
+
+  function reset() {
+    setCart({});
+    resetFilters();
+    setPanel("cart");
+    close();
+  }
+
   const title = typeof panel === "object" ? panel.name : panel === "cart" ? "Your cart"
     : panel === "review" ? "Review order" : "Demo complete";
 
   return (
+    <>
+    <div className="demo-reset-bar">
+      <span className="demo-small">Sample catalog · Cart stays in this tab</span>
+      <ResetDemo onReset={reset} />
+    </div>
     <section className="seq-shop" aria-label="Sample storefront">
       <header className="seq-bar">
         <h2><span aria-hidden="true">AS</span> Desk supplies</h2>
@@ -220,5 +234,6 @@ export function Storefront() {
         </div>
       </dialog>
     </section>
+    </>
   );
 }

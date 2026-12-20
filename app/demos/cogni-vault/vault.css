@@ -4,8 +4,8 @@
 .vault .demo-heading > p:last-child { max-width: 65ch; font-size: 1rem; }
 .vault button { border: 0; min-height: 44px; cursor: pointer; }
 .vault .button-secondary { color: var(--ink); background: var(--canvas); }
-.vault .button-secondary:hover, .vault-bar button:hover { color: var(--accent); }
-.vault-bar, .vault-row {
+.vault .button-secondary:hover { color: var(--accent); }
+.vault-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -13,15 +13,6 @@
   gap: 6px 12px;
   color: var(--dim);
 }
-.vault-bar { margin-bottom: 8px; }
-.vault-bar button {
-  padding: 0;
-  color: var(--ink);
-  background: transparent;
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-.vault-bar button span { color: var(--accent); font-size: 1.15rem; vertical-align: middle; }
 .vault-workspace {
   display: grid;
   grid-template-columns: minmax(285px, 1fr) minmax(0, 2fr);
@@ -87,8 +78,6 @@
   .vault select.vault-picker { display: block; text-overflow: ellipsis; }
   .vault-search { margin: 10px 0 8px; }
   .vault .demo-heading { padding-bottom: 8px; }
-  .vault-bar { gap: 0 8px; }
-  .vault-bar .demo-small { font-size: 0.8rem; }
   .vault-review dl { margin: 14px 0; }
   .vault-review dl div { padding: 12px; }
   .vault-actions button { flex: 1 0 auto; min-width: 0; padding-inline: 10px; }
