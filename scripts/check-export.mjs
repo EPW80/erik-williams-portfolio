@@ -53,6 +53,12 @@ for (const slug of projects) {
     assert.ok(doc.includes("/" + path) && readFileSync(join(root, path)).length > 0, path);
   }
 }
+const artEntries = readdirSync(join(root, "art"), { withFileTypes: true })
+  .map(entry => entry.name + (entry.isDirectory() ? "/" : ""));
+assert.deepEqual(artEntries.sort(), ["hero.webp", "snapshots/"], "Unexpected files in out/art");
+const snapshotFiles = projects.flatMap(slug => ["cover", "thumb"].map(size => slug + "-" + size + ".webp"));
+assert.deepEqual(readdirSync(join(root, "art/snapshots")).sort(), snapshotFiles.sort(),
+  "out/art/snapshots must hold exactly one cover and one thumb per roster slug; delete artwork for retired slugs");
 for (const slug of demos) {
   const page = checkPage("demos/" + slug + "/index.html", []);
   assert.ok(anchors(page).some(tag => href(tag) === projectPath(slug)), slug + " return link");
