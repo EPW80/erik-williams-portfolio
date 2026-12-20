@@ -25,7 +25,7 @@ npm run build
 node scripts/check-export.mjs
 ```
 
-The build type-checks the code and generates `out/`. The last command checks the exported routes, tech stacks, links, artwork and resume. It uses Node's standard library and makes no network requests.
+The build type-checks the code and generates `out/`. The last command checks the exported routes, tech stacks, links, artwork and resume against `lib/projects.ts`. It uses Node's standard library and makes no network requests.
 
 ## Continue development
 

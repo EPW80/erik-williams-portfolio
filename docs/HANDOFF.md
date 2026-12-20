@@ -48,7 +48,7 @@ Use an authorized GitHub account. For a change based on this ZIP, review the fil
 | [Pep Intel](https://erikwilliams.dev/projects/pep-intel/) | [Live site](https://pep-intel.dev40.workers.dev/). Confirm the editorial site opens. |
 | [Molten Pour](https://erikwilliams.dev/projects/molten-pour/) | [Live site](https://moltenpour.fly.dev/). Confirm the WebGL experience loads. No purchase is required for the link check. |
 
-Use `demo` for an internal demo, `deployments` with `prominent: true` for Live site buttons on both index and detail, and `website` for an extra detail-only link. The featured grid currently renders demo actions only. When changing slugs, check demo return links, artwork, incoming PDF links and the expected route lists in the smoke check. Keep preview APIs and gated staging links out of public buttons.
+Use `demo` for an internal demo, `deployments` with `prominent: true` for Live site buttons on both index and detail, and `website` for an extra detail-only link. The featured grid currently renders demo actions only. When changing slugs, rename the two snapshots and check demo return links and incoming PDF links. The export check reads routes and links from `lib/projects.ts`, so it needs no edit. Keep preview APIs and gated staging links out of public buttons.
 
 ## Resume updates
 
