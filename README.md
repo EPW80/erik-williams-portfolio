@@ -21,11 +21,12 @@ Stop the dev server with Ctrl+C. Run the commands below in order, or use **Termi
 
 ```sh
 npm run lint
+npm test
 npm run build
 node scripts/check-export.mjs
 ```
 
-The build type-checks the code and generates `out/`. The last command checks the exported routes, tech stacks, links, artwork and resume against `lib/projects.ts`. It uses Node's standard library and makes no network requests.
+`npm test` runs the demo logic tests in `tests/` with Node's built-in test runner. The build type-checks the code, tests included, and generates `out/`. The last command checks the exported routes, tech stacks, links, artwork and resume against `lib/projects.ts`. Both checks use Node's standard library and make no network requests.
 
 ## Continue development
 

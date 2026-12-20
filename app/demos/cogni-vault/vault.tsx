@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { recordReview, reviewStatus, type ReviewAction, type ReviewEvent } from "../../../lib/demos/vault-state";
 
 const records = [
   {
@@ -29,17 +30,12 @@ const records = [
   },
 ];
 
-type Event = { id: string; action: "Approved" | "Rejected" | "Reopened" };
-
 export function Vault() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(records[0].id);
-  const [history, setHistory] = useState<Event[]>([]);
+  const [history, setHistory] = useState<ReviewEvent[]>([]);
 
-  const status = (id: string) => {
-    const last = history.find((entry) => entry.id === id);
-    return !last || last.action === "Reopened" ? "Pending" : last.action;
-  };
+  const status = (id: string) => reviewStatus(history, id);
   const pending = records.filter((record) => status(record.id) === "Pending");
   const results = records.filter((record) =>
     Object.values(record).join(" ").toLowerCase().includes(query.trim().toLowerCase())
@@ -49,9 +45,9 @@ export function Vault() {
   const approved = decision === "Approved";
   const reviewing = decision === "Pending";
 
-  function review(action: Event["action"]) {
+  function review(action: ReviewAction) {
     setSelected(active.id);
-    setHistory([{ id: active.id, action }, ...history]);
+    setHistory(recordReview(history, active.id, action));
   }
 
   function open(id: string) {
