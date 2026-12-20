@@ -40,10 +40,20 @@ const href = (tag) => tag.match(/\bhref="([^"]+)"/)?.[1];
 const links = (html, cls) => anchors(html).filter(tag =>
   tag.match(/\bclass="([^"]+)"/)?.[1].split(/\s+/).includes(cls));
 let actionCount = 0;
+// Icons and the social card are static PNGs in app/ (regenerate with tools/brand-images.mjs).
+const brandImages = [["icon.png", 32, 32], ["apple-icon.png", 180, 180], ["opengraph-image.png", 1200, 630]];
+const brandTags = [
+  ["favicon", /<link rel="icon" href="\/icon\.png\?[^"]*"[^>]*type="image\/png"/],
+  ["apple touch icon", /<link rel="apple-touch-icon" href="\/apple-icon\.png\?/],
+  ["og:image", /<meta property="og:image" content="https:\/\/erikwilliams\.dev\/opengraph-image\.png\?/],
+  ["og:image:alt", /<meta property="og:image:alt" content="[^"]+"/],
+  ["twitter card", /<meta name="twitter:card" content="summary_large_image"/],
+];
 
 function checkPage(file, expected, downloads = 1) {
   const html = read(file).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
   assert.match(html, /<meta name="robots" content="noindex, nofollow"\/?>/, file + " noindex meta");
+  for (const [tag, pattern] of brandTags) assert.match(html, pattern, file + " " + tag);
   const actions = links(html, "project-action-button");
   assert.deepEqual(actions.map(href), expected, file + " project actions");
   for (const tag of actions) {
@@ -96,4 +106,9 @@ const pdf = readFileSync(join(root, resume));
 assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
 assert.ok(pdf.equals(readFileSync(new URL("../public/" + resume, import.meta.url))), "Exported resume differs from public PDF");
 assert.match(read("404.html"), /Page not found/);
-console.log(`PASS | ${projects.length} projects | ${featured.length} featured | ${demos.length} demos | ${actionCount} project actions | noindex | related | resume | intro | artwork | 404`);
+for (const [file, width, height] of brandImages) {
+  const png = readFileSync(join(root, file));
+  assert.equal(png.subarray(1, 4).toString(), "PNG", file + " is a PNG");
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [width, height], file + " dimensions");
+}
+console.log(`PASS | ${projects.length} projects | ${featured.length} featured | ${demos.length} demos | ${actionCount} project actions | noindex | related | icons and social card | resume | intro | artwork | 404`);

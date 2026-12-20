@@ -6,9 +6,15 @@ import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 
+const description = "Explore Erik Williams’s work across websites, commerce, and software tools.";
+
 export const metadata: Metadata = {
+  // Social images need absolute URLs; the icon and opengraph-image files in app/ supply them.
+  metadataBase: new URL("https://erikwilliams.dev"),
   title: { default: "Erik Williams — Portfolio", template: "%s — Erik Williams" },
-  description: "Explore Erik Williams’s work across websites, commerce, and software tools.",
+  description,
+  openGraph: { type: "website", siteName: "Erik Williams", title: "Erik Williams — Portfolio", description },
+  twitter: { card: "summary_large_image" },
   robots: { index: false, follow: false },
 };
 
