@@ -51,7 +51,7 @@ export default function Home() {
               </div>
               <div className="feature-copy">
                 <p className="mono">{discipline}</p>
-                <h3>{name}<span className="project-arrow" aria-hidden="true">↗</span></h3>
+                <h3>{name}</h3>
                 <p>{summary}</p>
               </div>
             </ProjectTiltLink>

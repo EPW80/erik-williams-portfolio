@@ -57,7 +57,6 @@ export function ProjectIndex() {
                 <p>{project.summary}</p>
               </div>
               <span className="row-category mono muted">{project.discipline}</span>
-              <span className="project-arrow" aria-hidden="true">↗</span>
             </ProjectTiltLink>
           </li>
         ))}
